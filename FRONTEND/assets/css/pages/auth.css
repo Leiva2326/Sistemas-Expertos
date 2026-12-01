@@ -1,0 +1,150 @@
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: calc(100vh - 65px);
+}
+
+@media (max-width: 991.98px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-carousel {
+    display: none;
+  }
+}
+
+.auth-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.75rem max(5vw, 16px);
+}
+
+.auth-form form {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-form h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  letter-spacing: -.04em;
+}
+
+.auth-form .lead-text {
+  margin: .5rem 0 1.6rem;
+  color: var(--color-muted);
+}
+
+.auth-form .btn-primary {
+  min-height: 50px;
+}
+
+.auth-switch {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: .92rem;
+  text-align: center;
+}
+
+.auth-switch a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+.auth-carousel {
+  position: relative;
+  margin: 18px max(2vw, 16px) 18px 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--color-dark);
+}
+
+.auth-carousel .carousel-inner,
+.auth-carousel .carousel-item {
+  height: 100%;
+}
+
+.auth-carousel.carousel-fade .carousel-item {
+  transition-duration: 1.2s;
+}
+
+.auth-carousel .carousel-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(transparent 35%, rgba(20, 14, 10, .82));
+}
+
+.auth-carousel .cover {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.07);
+  transition: transform 7s ease-out;
+}
+
+.auth-carousel .carousel-item.active .cover {
+  transform: scale(1);
+}
+
+.auth-carousel-caption {
+  position: absolute;
+  right: 36px;
+  bottom: 64px;
+  left: 36px;
+  z-index: 2;
+  max-width: 460px;
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .3);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .8s .35s, transform .8s .35s var(--ease-out);
+}
+
+.auth-carousel .carousel-item.active .auth-carousel-caption {
+  opacity: 1;
+  transform: none;
+}
+
+.auth-carousel-caption h2 {
+  margin: 0 0 .5rem;
+  color: #fff;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+
+.auth-carousel-caption p {
+  margin: 0;
+  font-size: 1rem;
+  opacity: .9;
+}
+
+.auth-carousel .carousel-indicators {
+  right: auto;
+  bottom: 28px;
+  left: 36px;
+  gap: 6px;
+  margin: 0;
+}
+
+.auth-carousel .carousel-indicators [data-bs-target] {
+  width: 22px;
+  height: 3px;
+  margin: 0;
+  border: 0;
+  background-color: #fff;
+  opacity: .4;
+  transition: width .4s, opacity .4s;
+}
+
+.auth-carousel .carousel-indicators .active {
+  width: 40px;
+  opacity: 1;
+}

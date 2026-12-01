@@ -1,0 +1,89 @@
+/*Tipografía y colores utilizados*/
+:root {
+  --color-bg: #f6f0ea;
+  --color-surface: #fcf9f6;
+  --color-surface-alt: #f1e8e0;
+  --color-border: #e6dace;
+
+  --color-text: #2b211c;
+  --color-muted: #74665c;
+
+  --color-primary: #4a3a31;
+  --color-primary-hover: #3a2d26;
+  --color-accent: #c47f5e;
+  --color-accent-dark: #9c5c40;
+  --color-dark: #2b211c;
+
+  --color-success: #4d6b3f;
+  --color-warning: #7a5a12;
+  --color-archived: #5a4d44;
+  --color-danger: #a2412e;
+  --color-danger-bg: #f5ddd3;
+  --color-like: #c0392b;
+
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 0 0 1px var(--color-border);
+  --shadow: 0 12px 28px rgba(43, 33, 28, .08);
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+
+  --font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  --bs-body-font-family: var(--font-family);
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-secondary-color: var(--color-muted);
+  --bs-border-color: var(--color-border);
+  --bs-border-radius: var(--radius);
+  --bs-link-color: var(--color-accent-dark);
+  --bs-link-color-rgb: 156, 92, 64;
+  --bs-link-hover-color: var(--color-text);
+  --bs-link-hover-color-rgb: 43, 33, 28;
+  --bs-focus-ring-color: rgba(196, 127, 94, .25);
+  --bs-form-invalid-color: var(--color-danger);
+  --bs-form-invalid-border-color: var(--color-danger);
+  --bs-form-valid-color: var(--color-success);
+  --bs-form-valid-border-color: var(--color-success);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background-color: rgba(196, 127, 94, .25);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.text-muted,
+.text-secondary {
+  color: var(--color-muted) !important;
+}
