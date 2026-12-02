@@ -32,9 +32,30 @@
           <li class="nav-item"><a class="nav-link" href="index.html#temas">Categorías</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#autores">Autores</a></li>
         </ul>
-        <div class="d-flex align-items-center gap-4">
-          <a class="header-link" href="login.html">Iniciar sesión</a>
-          <a class="btn btn-primary btn-sm" href="registro.html">Crear mi blog</a>
+        <div id="guest-actions">
+          <div class="d-flex align-items-center gap-4">
+            <a class="header-link" href="login.html">Iniciar sesión</a>
+            <a class="btn btn-primary btn-sm" href="registro.html">Crear mi blog</a>
+          </div>
+        </div>
+        <div id="session-actions" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <a class="btn btn-primary btn-write btn-sm d-inline-flex gap-2" href="panel/editor.html"><i class="bi bi-pencil"></i>Escribir</a>
+            <div class="dropdown">
+              <button class="account-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mi cuenta">
+                <span class="avatar" data-field="userInitials">AA</span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li class="dropdown-header-user border-bottom mb-1"><b data-field="userName">Nombre del usuario</b><br><small class="text-muted">@<span data-field="username">usuario</span></small></li>
+                <li><a class="dropdown-item" href="panel/index.html">Mi panel</a></li>
+                <li><a class="dropdown-item" href="panel/publicaciones.html">Mis publicaciones</a></li>
+                <li><a class="dropdown-item" href="panel/perfil.html">Perfil</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="index.html">Cerrar sesión</a></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
