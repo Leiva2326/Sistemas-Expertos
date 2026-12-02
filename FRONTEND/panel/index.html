@@ -30,7 +30,7 @@
             <div><b>Lucía Ramos</b><small>Sin blog todavía</small></div>
           </div>
           <a class="sidebar-link" href="../sugerencias.html">Sugerencias</a>
-          <a class="sidebar-link" href="../explorar.html">Explorar</a>
+          <a class="sidebar-link" href="../explorar.html" target="_blank" rel="noopener"><span>Explorar <span aria-hidden="true">↗</span></span></a>
 
           <div class="sidebar-title">Panel</div>
           <a class="sidebar-link active" href="index.html" aria-current="page">Resumen</a>
@@ -38,7 +38,7 @@
           <div class="sidebar-title">Contenido</div>
           <p class="sidebar-note">Se activan cuando crees tu blog.</p>
           <a class="sidebar-link disabled" href="publicaciones.html" aria-disabled="true" tabindex="-1">Publicaciones</a>
-          <a class="sidebar-link disabled" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios</a>
+          <a class="sidebar-link disabled" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios<span class="sidebar-count"><span data-field="newComments">0</span><span class="visually-hidden"> nuevos</span></span></a>
           <a class="sidebar-link disabled" href="editor.html" aria-disabled="true" tabindex="-1">Nueva publicación</a>
 
           <div class="sidebar-title">Cuenta</div>
@@ -52,7 +52,7 @@
       </div>
     </aside>
 
-    <main class="dashboard-main">
+    <main class="dashboard-main dashboard-summary">
       <div class="dashboard-header">
         <div>
           <nav aria-label="Ruta">
@@ -73,77 +73,107 @@
       </div>
 
       <div class="metrics">
-        <a href="publicaciones.html?estado=publicado"><small>Publicadas</small><b data-field="countPublished">0</b><span>Ninguna aún</span></a>
+        <a href="publicaciones.html?estado=publicado"><small>Publicadas</small><b data-field="countPublished">0</b><span data-field="archivedText">0 archivadas</span></a>
         <a href="publicaciones.html?estado=borrador"><small>Borradores</small><b data-field="countDraft">0</b><span>Solo tú los ves</span></a>
-        <a href="comentarios.html"><small>Comentarios</small><b data-field="countComments">0</b><span>Sin comentarios</span></a>
+        <a href="comentarios.html"><small>Comentarios</small><b data-field="countComments">0</b><span data-field="newCommentsText">0 nuevos</span></a>
         <a href="publicaciones.html"><small>Me gusta</small><b data-field="countLikes">0</b><span>En 0 publicaciones</span></a>
       </div>
 
-      <section class="panel-box mb-4">
-        <h2>Publicaciones recientes<a href="publicaciones.html">Ver todas</a></h2>
-        <p class="panel-box-empty m-0 px-3 py-4 text-muted small">Aún no tienes publicaciones.</p>
-        <div class="table-card" id="recent-posts" hidden>
-          <div class="table-responsive">
-            <table class="table table-hover">
-              <thead>
-                <tr>
-                  <th scope="col">Publicación</th>
-                  <th scope="col">Estado</th>
-                  <th scope="col">Fecha</th>
-                  <th scope="col" class="text-end">Me gusta</th>
-                  <th scope="col" class="text-end"><span class="visually-hidden">Acciones</span></th>
-                </tr>
-              </thead>
-              <tbody id="recent-posts-body"></tbody>
-            </table>
-          </div>
+      <section class="summary-section" aria-labelledby="posts-title">
+        <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+          <h2 class="m-0" id="posts-title">Publicaciones recientes</h2>
+          <a class="summary-link" href="publicaciones.html">Ver todas</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table summary-table">
+            <thead>
+              <tr>
+                <th scope="col">Título</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Me gusta</th>
+                <th scope="col" class="text-end">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="recent-posts-body">
+              <tr><td class="text-muted" colspan="6">Aún no tienes publicaciones</td></tr>
+            </tbody>
+          </table>
         </div>
         <template id="recent-post-row-template">
           <tr>
-            <td>
-              <div class="post-cell d-flex align-items-center gap-3">
-                <img class="cover" data-field="coverUrl" src="" alt="">
-                <div><b data-field="title">Título de la publicación</b><small data-field="category">Categoría</small></div>
-              </div>
-            </td>
+            <td><b data-field="title">Título de la publicación</b></td>
+            <td data-field="category">Categoría</td>
             <td><span class="status draft" data-field="status">Borrador</span></td>
-            <td data-field="date">Fecha</td>
-            <td class="text-end" data-field="likes">0</td>
-            <td class="text-end"><a class="btn btn-outline-secondary btn-sm" data-field="editLink" href="editor.html?slug=">Editar</a></td>
+            <td class="text-nowrap" data-field="date">Fecha</td>
+            <td data-field="likes">0</td>
+            <td class="text-end"><a class="summary-link" data-field="editLink" href="editor.html?slug=">Editar</a></td>
           </tr>
         </template>
       </section>
 
-      <div class="row g-4">
+      <div class="row gx-xl-5">
         <div class="col-xl-6">
-          <section class="panel-box">
-            <h2>Borradores en curso</h2>
-            <p class="panel-box-empty m-0 px-3 py-4 text-muted small">No tienes borradores pendientes.</p>
-            <div id="draft-list" hidden></div>
+          <section class="summary-section" aria-labelledby="drafts-title">
+            <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+              <h2 class="m-0" id="drafts-title">Borradores en curso</h2>
+              <a class="summary-link" href="publicaciones.html?estado=borrador">Ver todos</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table summary-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Título</th>
+                    <th scope="col">Editado</th>
+                    <th scope="col">Caracteres</th>
+                    <th scope="col" class="text-end">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="draft-list">
+                  <tr><td class="text-muted" colspan="4">No tienes borradores pendientes</td></tr>
+                </tbody>
+              </table>
+            </div>
             <template id="draft-item-template">
-              <div class="panel-item">
-                <div><b data-field="title">Título del borrador</b><small>Editado <span data-field="updatedAt">fecha</span>, <span data-field="length">0</span> caracteres</small></div>
-                <a class="btn btn-outline-secondary btn-sm" data-field="editLink" href="editor.html?slug=">Continuar</a>
-              </div>
+              <tr>
+                <td><b data-field="title">Título del borrador</b></td>
+                <td class="text-nowrap" data-field="updatedAt">Fecha</td>
+                <td data-field="length">0</td>
+                <td class="text-end"><a class="summary-link" data-field="editLink" href="editor.html?slug=">Continuar</a></td>
+              </tr>
             </template>
           </section>
         </div>
 
         <div class="col-xl-6">
-          <section class="panel-box">
-            <h2>Comentarios recientes<a href="comentarios.html">Moderar</a></h2>
-            <p class="panel-box-empty m-0 px-3 py-4 text-muted small">Sin comentarios nuevos.</p>
-            <div id="comment-list" hidden></div>
+          <section class="summary-section" aria-labelledby="comments-title">
+            <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+              <h2 class="m-0" id="comments-title">Comentarios recientes</h2>
+              <a class="summary-link" href="comentarios.html">Moderar</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table summary-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Lector</th>
+                    <th scope="col">Comentario</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col" class="text-end">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="comment-list">
+                  <tr><td class="text-muted" colspan="4">No tienes comentarios nuevos</td></tr>
+                </tbody>
+              </table>
+            </div>
             <template id="comment-item-template">
-              <div class="panel-item">
-                <span class="avatar avatar-sm" data-field="authorInitials">AA</span>
-                <div>
-                  <b data-field="authorName">Nombre del lector</b> en <span data-field="postTitle">Título de la publicación</span>
-                  <q data-field="body">Texto del comentario.</q>
-                  <small data-field="createdAt">fecha</small>
-                </div>
-                <a class="btn btn-outline-secondary btn-sm" data-field="replyLink" href="comentarios.html">Responder</a>
-              </div>
+              <tr>
+                <td><b data-field="authorName">Nombre del lector</b></td>
+                <td><span data-field="body">Texto del comentario.</span><small class="d-block text-muted" data-field="postTitle">Título de la publicación</small></td>
+                <td class="text-nowrap" data-field="createdAt">Fecha</td>
+                <td class="text-end"><a class="summary-link" data-field="replyLink" href="comentarios.html">Responder</a></td>
+              </tr>
             </template>
           </section>
         </div>

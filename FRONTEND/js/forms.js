@@ -76,3 +76,14 @@ document.querySelectorAll('[data-slug]').forEach(function (input) {
     target.textContent = slug || target.dataset.empty;
   });
 });
+
+document.querySelectorAll('[data-photo]').forEach(function (input) {
+  var target = document.getElementById(input.dataset.photo);
+
+  input.addEventListener('change', function () {
+    if (input.files.length > 0) {
+      target.style.backgroundImage = 'url(' + URL.createObjectURL(input.files[0]) + ')';
+      target.textContent = '';
+    }
+  });
+});

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comentarios · Administración · MJL</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+  <link href="../assets/css/layout.css" rel="stylesheet">
+  <link href="../assets/css/components.css" rel="stylesheet">
+  <link href="../assets/css/animations.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-topbar">
+    <a class="logo" href="index.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu">Menú</button>
+  </div>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar-menu" aria-label="Menú de administración">
+        <nav class="sidebar-body" aria-label="Panel de administración">
+          <a class="logo" href="index.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+          <div class="sidebar-user">
+            <span class="avatar" data-field="adminInitials">AM</span>
+            <div><b data-field="adminName">Andrea Mejía</b><small>Administración</small></div>
+          </div>
+          <a class="sidebar-link" href="../explorar.html" target="_blank" rel="noopener"><span>Ver el sitio <span aria-hidden="true">↗</span></span></a>
+
+          <div class="sidebar-title">Panel</div>
+          <a class="sidebar-link" href="index.html">Resumen</a>
+
+          <div class="sidebar-title">Comunidad</div>
+          <a class="sidebar-link" href="usuarios.html">Usuarios</a>
+          <a class="sidebar-link" href="blogs.html">Blogs</a>
+
+          <div class="sidebar-title">Moderación</div>
+          <a class="sidebar-link" href="publicaciones.html">Publicaciones</a>
+          <a class="sidebar-link active" href="comentarios.html" aria-current="page">Comentarios<span class="sidebar-count"><span data-field="reportedComments">0</span><span class="visually-hidden"> reportados</span></span></a>
+          <a class="sidebar-link" href="reportes.html">Reportes<span class="sidebar-count"><span data-field="pendingReports">0</span><span class="visually-hidden"> pendientes</span></span></a>
+
+          <div class="sidebar-title">Configuración</div>
+          <a class="sidebar-link" href="categorias.html">Categorías</a>
+          <a class="sidebar-link" href="perfil.html">Perfil</a>
+
+          <div class="sidebar-footer">
+            <a class="sidebar-link" href="../index.html">Cerrar sesión</a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <div>
+          <nav aria-label="Ruta">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Administración</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Comentarios</li>
+            </ol>
+          </nav>
+          <h1>Comentarios</h1>
+          <p>Los comentarios de todo el sitio; si lo ocultas no se borra</p>
+        </div>
+      </div>
+
+      <div class="tabs-bar mb-3 border-bottom">
+        <nav class="nav nav-underline" aria-label="Filtrar comentarios">
+          <a class="nav-link active" aria-current="page" href="comentarios.html">Todos<small data-field="countAll">0</small></a>
+          <a class="nav-link" href="comentarios.html?estado=reportado">Reportados<small data-field="countReported">0</small></a>
+          <a class="nav-link" href="comentarios.html?estado=oculto">Ocultos<small data-field="countHidden">0</small></a>
+        </nav>
+      </div>
+
+      <div class="empty-state mt-4">
+        <h2>Todavía no hay comentarios</h2>
+        <p>Cuando los lectores comenten las publicaciones, podrás revisarlos y ocultarlos desde aquí.</p>
+      </div>
+
+      <section id="comments-section" hidden>
+        <form class="d-flex flex-wrap justify-content-between gap-2 mb-3" role="search">
+          <div class="search-field position-relative flex-grow-1" style="max-width: 340px">
+            <i class="bi bi-search"></i>
+            <input class="form-control form-control-sm" name="q" type="search" placeholder="Buscar por texto o autor" aria-label="Buscar por texto o autor">
+          </div>
+          <select class="form-select form-select-sm w-auto" name="orden" aria-label="Ordenar">
+          <option value="recientes">Más recientes</option>
+          <option value="reportes">Más reportados</option>
+          <option value="antiguos">Más antiguos</option>
+          </select>
+        </form>
+
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th scope="col">Comentario</th>
+                  <th scope="col">Publicación</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Reportes</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col" class="text-end">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="comments-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <template id="comment-row-template">
+        <tr>
+          <td>
+            <div class="d-flex align-items-start gap-2">
+              <span class="avatar avatar-sm" data-field="authorInitials">AA</span>
+              <div><b data-field="authorName">Nombre del lector</b><br><span data-field="body">Texto del comentario.</span></div>
+            </div>
+          </td>
+          <td data-field="postTitle">Título de la publicación</td>
+          <td class="text-nowrap" data-field="createdAt">Fecha</td>
+          <td data-field="reportCount">0</td>
+          <td><span class="status published" data-field="status">Visible</span></td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-outline-secondary btn-sm" data-field="viewLink" href="../articulo.html?slug=#comentarios">Ver</a>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#confirm-modal">Ocultar</button>
+          </td>
+        </tr>
+      </template>
+    </main>
+  </div>
+
+  <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="confirm-title">Confirmar acción</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="confirm-text">El contenido deja de ser público, pero no se borra. Puedes revertirlo cuando quieras.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-primary" id="confirm-button" type="button">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

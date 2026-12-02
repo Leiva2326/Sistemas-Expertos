@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumen · Administración · MJL</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+  <link href="../assets/css/layout.css" rel="stylesheet">
+  <link href="../assets/css/components.css" rel="stylesheet">
+  <link href="../assets/css/animations.css" rel="stylesheet">
+  <link href="../assets/css/pages/panel.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-topbar">
+    <a class="logo" href="index.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu">Menú</button>
+  </div>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar-menu" aria-label="Menú de administración">
+        <nav class="sidebar-body" aria-label="Panel de administración">
+          <a class="logo" href="index.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+          <div class="sidebar-user">
+            <span class="avatar" data-field="adminInitials">AM</span>
+            <div><b data-field="adminName">Andrea Mejía</b><small>Administración</small></div>
+          </div>
+          <a class="sidebar-link" href="../explorar.html" target="_blank" rel="noopener"><span>Ver el sitio <span aria-hidden="true">↗</span></span></a>
+
+          <div class="sidebar-title">Panel</div>
+          <a class="sidebar-link active" href="index.html" aria-current="page">Resumen</a>
+
+          <div class="sidebar-title">Comunidad</div>
+          <a class="sidebar-link" href="usuarios.html">Usuarios</a>
+          <a class="sidebar-link" href="blogs.html">Blogs</a>
+
+          <div class="sidebar-title">Moderación</div>
+          <a class="sidebar-link" href="publicaciones.html">Publicaciones</a>
+          <a class="sidebar-link" href="comentarios.html">Comentarios<span class="sidebar-count"><span data-field="reportedComments">0</span><span class="visually-hidden"> reportados</span></span></a>
+          <a class="sidebar-link" href="reportes.html">Reportes<span class="sidebar-count"><span data-field="pendingReports">0</span><span class="visually-hidden"> pendientes</span></span></a>
+
+          <div class="sidebar-title">Configuración</div>
+          <a class="sidebar-link" href="categorias.html">Categorías</a>
+          <a class="sidebar-link" href="perfil.html">Perfil</a>
+
+          <div class="sidebar-footer">
+            <a class="sidebar-link" href="../index.html">Cerrar sesión</a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="dashboard-main dashboard-summary">
+      <div class="dashboard-header">
+        <div>
+          <nav aria-label="Ruta">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item active" aria-current="page">Administración</li>
+            </ol>
+          </nav>
+          <h1>Resumen</h1>
+          <p>Estado general de la comunidad</p>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <a href="usuarios.html"><small>Usuarios</small><b data-field="countUsers">0</b><span data-field="newUsersText">0 nuevos esta semana</span></a>
+        <a href="blogs.html"><small>Blogs</small><b data-field="countBlogs">0</b><span data-field="inactiveBlogsText">0 desactivados</span></a>
+        <a href="publicaciones.html"><small>Publicaciones</small><b data-field="countPosts">0</b><span data-field="hiddenPostsText">0 ocultas</span></a>
+        <a href="reportes.html"><small>Reportes</small><b data-field="countReports">0</b><span>Pendientes de revisión</span></a>
+      </div>
+
+      <section class="summary-section" aria-labelledby="reports-title">
+        <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+          <h2 class="m-0" id="reports-title">Reportes pendientes</h2>
+          <a class="summary-link" href="reportes.html">Ver todos</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table summary-table">
+            <thead>
+              <tr>
+                <th scope="col">Contenido</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Motivo</th>
+                <th scope="col">Fecha</th>
+                <th scope="col" class="text-end">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="report-list">
+              <tr><td class="text-muted" colspan="5">No hay reportes por revisar</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <template id="report-item-template">
+          <tr>
+            <td><b data-field="targetTitle">Contenido reportado</b></td>
+            <td data-field="targetType">Publicación</td>
+            <td data-field="reason">Motivo</td>
+            <td class="text-nowrap" data-field="createdAt">Fecha</td>
+            <td class="text-end"><a class="summary-link" data-field="reviewLink" href="reportes.html">Revisar</a></td>
+          </tr>
+        </template>
+      </section>
+
+      <div class="row gx-xl-5">
+        <div class="col-xl-6">
+          <section class="summary-section" aria-labelledby="users-title">
+            <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+              <h2 class="m-0" id="users-title">Usuarios nuevos</h2>
+              <a class="summary-link" href="usuarios.html">Ver todos</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table summary-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Usuario</th>
+                    <th scope="col" class="text-end">Registro</th>
+                  </tr>
+                </thead>
+                <tbody id="user-list">
+                  <tr><td class="text-muted" colspan="3">Aún no hay usuarios registrados</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <template id="user-item-template">
+              <tr>
+                <td><a data-field="profileLink" href="../autor.html?usuario="><b data-field="name">Nombre del usuario</b></a></td>
+                <td>@<span data-field="username">usuario</span></td>
+                <td class="text-end text-nowrap" data-field="createdAt">Fecha</td>
+              </tr>
+            </template>
+          </section>
+        </div>
+
+        <div class="col-xl-6">
+          <section class="summary-section" aria-labelledby="posts-title">
+            <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+              <h2 class="m-0" id="posts-title">Publicaciones recientes</h2>
+              <a class="summary-link" href="publicaciones.html">Ver todas</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table summary-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Título</th>
+                    <th scope="col">Autor</th>
+                    <th scope="col" class="text-end">Fecha</th>
+                  </tr>
+                </thead>
+                <tbody id="post-list">
+                  <tr><td class="text-muted" colspan="3">Aún no hay publicaciones</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <template id="post-item-template">
+              <tr>
+                <td><a data-field="viewLink" href="../articulo.html?slug="><b data-field="title">Título de la publicación</b></a></td>
+                <td data-field="authorName">Nombre del autor</td>
+                <td class="text-end text-nowrap" data-field="publishedAt">Fecha</td>
+              </tr>
+            </template>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
