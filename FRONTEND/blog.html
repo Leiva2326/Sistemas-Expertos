@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog · MJL</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+  <link href="assets/css/animations.css" rel="stylesheet">
+  <link href="assets/css/pages/blog.css" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Navegación principal">
+      <a class="logo me-4" href="index.html"><img src="assets/img/logo.png" alt="MJL"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="explorar.html">Explorar</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#temas">Categorías</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#autores">Autores</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-4">
+          <a class="header-link" href="login.html">Iniciar sesión</a>
+          <a class="btn btn-primary btn-sm" href="registro.html">Crear mi blog</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+      <section class="empty-state my-5">
+        <h2>Este blog no existe o está desactivado</h2>
+        <p>Cuando un blog o su autor se desactivan, su contenido deja de ser público. No se borra nada.</p>
+        <a class="btn btn-primary" href="explorar.html">Ir a Explorar</a>
+      </section>
+
+    <div class="blog-profile" id="blog-view" hidden>
+      <img class="cover blog-banner" data-field="coverUrl" src="" alt="">
+      <div class="blog-head d-flex justify-content-between align-items-start">
+        <span class="avatar" data-field="authorInitials">AA</span>
+        <a class="btn btn-outline-secondary btn-sm" data-field="authorLink" href="autor.html?usuario=">Ver perfil del autor</a>
+      </div>
+      <div class="blog-info">
+        <h1 data-field="name">Nombre del blog</h1>
+        <span class="blog-slug">mjl.local/blog/<span data-field="slug">slug</span></span>
+        <p class="blog-description" data-field="description">Descripción del blog.</p>
+        <div class="blog-meta d-flex flex-wrap column-gap-4 row-gap-1 mt-2 text-muted small">
+          <span>De <a data-field="authorLink" href="autor.html?usuario=">Nombre del autor</a></span>
+          <span data-field="categories">Categorías</span>
+        </div>
+        <div class="blog-stats d-flex flex-wrap column-gap-4 row-gap-1 mt-2 text-muted small">
+          <span><b data-field="postCount">0</b> publicaciones</span>
+          <span><b data-field="likes">0</b> me gusta</span>
+          <span><b data-field="commentCount">0</b> comentarios</span>
+        </div>
+      </div>
+
+      <nav class="nav nav-underline blog-tabs tabs-bar mb-3 border-bottom" aria-label="Ordenar publicaciones del blog">
+        <a class="nav-link active" aria-current="page" href="blog.html?orden=recientes">Publicaciones</a>
+        <a class="nav-link" href="blog.html?orden=populares">Populares</a>
+      </nav>
+
+      <div id="blog-post-list"></div>
+      <p class="empty-text mt-3 mb-0 text-muted small text-center py-4" data-field="noPosts">Aún no hay publicaciones aquí. Los borradores no se muestran en el blog.</p>
+    </div>
+
+    <template id="blog-post-template">
+      <article class="blog-post">
+        <a class="blog-post-text" data-field="link" href="articulo.html?slug=">
+          <div class="blog-post-meta d-flex gap-2 small"><span data-field="category">Categoría</span><span data-field="publishedAt">fecha</span></div>
+          <h2 data-field="title">Título de la publicación</h2>
+          <p data-field="excerpt">Resumen de la publicación.</p>
+        </a>
+        <a class="blog-post-image" data-field="link" href="articulo.html?slug=" tabindex="-1" aria-hidden="true"><img class="cover" data-field="coverUrl" src="" alt=""></a>
+        <div class="blog-post-footer d-flex align-items-center gap-3 mt-3 text-muted small">
+          <span class="like-count"><i class="bi bi-heart"></i><span data-field="likes">0</span></span>
+          <span><span data-field="commentCount">0</span> comentarios</span>
+          <span data-field="tags">#etiqueta</span>
+        </div>
+      </article>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-wrap justify-content-between gap-3 py-4">
+      <span>MJL</span>
+      <span>Elaborado por: Marian, Jade y Luis</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

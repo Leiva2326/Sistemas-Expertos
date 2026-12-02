@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comentarios</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+  <link href="../assets/css/layout.css" rel="stylesheet">
+  <link href="../assets/css/components.css" rel="stylesheet">
+  <link href="../assets/css/animations.css" rel="stylesheet">
+  <link href="../assets/css/pages/panel.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-topbar">
+    <a class="logo" href="../sugerencias.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu">Menú</button>
+  </div>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar-menu" aria-label="Menú del panel">
+        <nav class="sidebar-body" aria-label="Panel del autor">
+          <a class="logo" href="../sugerencias.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+          <div class="sidebar-user">
+            <span class="avatar" style="background-color: #c47f5e">LR</span>
+            <div><b>Lucía Ramos</b><small>Sin blog todavía</small></div>
+          </div>
+          <a class="sidebar-link" href="../sugerencias.html">Sugerencias</a>
+          <a class="sidebar-link" href="../explorar.html">Explorar</a>
+
+          <div class="sidebar-title">Panel</div>
+          <a class="sidebar-link" href="index.html">Resumen</a>
+
+          <div class="sidebar-title">Contenido</div>
+          <p class="sidebar-note">Se activan cuando crees tu blog.</p>
+          <a class="sidebar-link disabled" href="publicaciones.html" aria-disabled="true" tabindex="-1">Publicaciones</a>
+          <a class="sidebar-link active" href="comentarios.html" aria-current="page">Comentarios</a>
+          <a class="sidebar-link disabled" href="editor.html" aria-disabled="true" tabindex="-1">Nueva publicación</a>
+
+          <div class="sidebar-title">Cuenta</div>
+          <a class="sidebar-link" href="perfil.html">Perfil</a>
+          <a class="sidebar-link" href="blog.html">Mi blog</a>
+
+          <div class="sidebar-footer">
+            <a class="sidebar-link" href="../index.html">Cerrar sesión</a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <div>
+          <nav aria-label="Ruta">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Panel</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Comentarios</li>
+            </ol>
+          </nav>
+          <h1>Comentarios</h1>
+          <p>Los comentarios de tus publicaciones; si lo ocultas no se borra.</p>
+        </div>
+      </div>
+
+      <div class="tabs-bar mb-3 border-bottom">
+        <nav class="nav nav-underline" aria-label="Filtrar comentarios">
+          <a class="nav-link active" aria-current="page" href="comentarios.html">Todos<small data-field="countAll">0</small></a>
+          <a class="nav-link" href="comentarios.html?estado=visible">Visibles<small data-field="countVisible">0</small></a>
+          <a class="nav-link" href="comentarios.html?estado=oculto">Ocultos<small data-field="countHidden">0</small></a>
+        </nav>
+      </div>
+
+      <div class="empty-state mt-4">
+        <h2>Todavía no tienes comentarios</h2>
+        <p>Cuando los lectores comenten tus publicaciones, los verás aquí para responderlos.</p>
+        <a class="btn btn-primary" href="blog.html">Crear mi blog</a>
+      </div>
+
+      <div class="table-card" id="comments-table" hidden>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">Comentario</th>
+                <th scope="col">Publicación</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="text-end">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="comments-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <template id="comment-row-template">
+        <tr>
+          <td>
+            <div class="d-flex align-items-start gap-2">
+              <span class="avatar avatar-sm" data-field="authorInitials">AA</span>
+              <div><b data-field="authorName">Nombre del lector</b><br><span data-field="body">Texto del comentario.</span></div>
+            </div>
+          </td>
+          <td data-field="postTitle">Título de la publicación</td>
+          <td class="text-nowrap" data-field="createdAt">Fecha</td>
+          <td><span class="status published" data-field="status">Visible</span></td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-outline-secondary btn-sm" data-field="replyLink" href="../articulo.html?slug=#comentarios">Responder</a>
+            <button class="btn btn-outline-secondary btn-sm" type="button">Ocultar</button>
+          </td>
+        </tr>
+      </template>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/forms.js"></script>
+</body>
+</html>

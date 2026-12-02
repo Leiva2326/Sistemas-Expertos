@@ -10,8 +10,8 @@
 
   --color-primary: #4a3a31;
   --color-primary-hover: #3a2d26;
-  --color-accent: #c47f5e;
-  --color-accent-dark: #9c5c40;
+  --color-accent: #41658A;
+  --color-accent-dark: #1F3047;
   --color-dark: #2b211c;
 
   --color-success: #4d6b3f;
@@ -21,11 +21,12 @@
   --color-danger-bg: #f5ddd3;
   --color-like: #c0392b;
 
-  --radius-sm: 8px;
-  --radius: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-lg: 4px;
+  --radius-btn: 8px;
   --shadow-sm: 0 0 0 1px var(--color-border);
-  --shadow: 0 12px 28px rgba(43, 33, 28, .08);
+  --shadow: 0 0 0 1px rgba(43, 33, 28, .22);
 
   --ease-out: cubic-bezier(.2, .7, .2, 1);
 
@@ -40,10 +41,10 @@
   --bs-border-color: var(--color-border);
   --bs-border-radius: var(--radius);
   --bs-link-color: var(--color-accent-dark);
-  --bs-link-color-rgb: 156, 92, 64;
+  --bs-link-color-rgb: 31, 48, 71;
   --bs-link-hover-color: var(--color-text);
   --bs-link-hover-color-rgb: 43, 33, 28;
-  --bs-focus-ring-color: rgba(196, 127, 94, .25);
+  --bs-focus-ring-color: rgba(65, 101, 138, .25);
   --bs-form-invalid-color: var(--color-danger);
   --bs-form-invalid-border-color: var(--color-danger);
   --bs-form-valid-color: var(--color-success);
@@ -75,7 +76,7 @@ img {
 }
 
 ::selection {
-  background-color: rgba(196, 127, 94, .25);
+  background-color: rgba(65, 101, 138, .25);
 }
 
 :focus-visible {

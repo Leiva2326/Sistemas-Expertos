@@ -24,7 +24,7 @@
         <li class="nav-item"><a class="nav-link" href="explorar.html">Explorar</a></li>
       </ul>
       <div class="d-flex align-items-center gap-3">
-        <a class="btn btn-primary btn-sm d-none d-sm-inline-flex gap-2" href="panel/editor.html"><i class="bi bi-pencil"></i>Escribir</a>
+        <a class="btn btn-primary btn-write btn-sm d-none d-sm-inline-flex gap-2" href="panel/editor.html"><i class="bi bi-pencil"></i>Escribir</a>
         <div class="dropdown">
           <button class="account-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mi cuenta">
             <span class="avatar" style="background-color: #c47f5e">LR</span>
@@ -62,7 +62,7 @@
         </div>
 
         <div id="feed-section" hidden>
-          <nav class="nav nav-underline justify-content-end tabs-bar" aria-label="Ordenar publicaciones">
+          <nav class="nav nav-underline justify-content-end tabs-bar mb-3 border-bottom" aria-label="Ordenar publicaciones">
             <a class="nav-link active" aria-current="page" href="sugerencias.html?orden=recientes">Recientes</a>
             <a class="nav-link" href="sugerencias.html?orden=populares">Populares</a>
             <a class="nav-link" href="sugerencias.html?orden=temas">En tus temas</a>
@@ -103,7 +103,7 @@
       <aside class="col-lg-4">
         <section>
           <div class="section-label"><span>Blogs sugeridos</span></div>
-          <p class="empty-text">Aún no hay blogs. Aquí aparecerán los que escriban sobre tus temas.</p>
+          <p class="empty-text mt-3 mb-0 text-muted small">Aún no hay blogs. Aquí aparecerán los que escriban sobre tus temas.</p>
           <div id="suggested-blogs" hidden></div>
 
           <template id="blog-item-template">
@@ -120,13 +120,13 @@
 
         <section class="mt-5">
           <div class="section-label"><span>Explora por tema</span><a href="index.html#temas">Ver todos</a></div>
-          <ul class="topic-list">
-            <li><a href="explorar.html?categoria=viajes"><span>Viajes</span></a></li>
-            <li><a href="explorar.html?categoria=tecnologia"><span>Tecnología</span></a></li>
-            <li><a href="explorar.html?categoria=gastronomia"><span>Gastronomía</span></a></li>
-            <li><a href="explorar.html?categoria=ciencia"><span>Ciencia</span></a></li>
-            <li><a href="explorar.html?categoria=literatura"><span>Literatura</span></a></li>
-            <li><a href="explorar.html?categoria=experiencias-personales"><span>Experiencias personales</span></a></li>
+          <ul class="topic-list list-unstyled mb-0">
+            <li><a href="explorar.html?categoria=viajes"><span>Viajes</span><span>0 artículos</span></a></li>
+            <li><a href="explorar.html?categoria=tecnologia"><span>Tecnología</span><span>0 artículos</span></a></li>
+            <li><a href="explorar.html?categoria=gastronomia"><span>Gastronomía</span><span>0 artículos</span></a></li>
+            <li><a href="explorar.html?categoria=ciencia"><span>Ciencia</span><span>0 artículos</span></a></li>
+            <li><a href="explorar.html?categoria=literatura"><span>Literatura</span><span>0 artículos</span></a></li>
+            <li><a href="explorar.html?categoria=experiencias-personales"><span>Experiencias personales</span><span>0 artículos</span></a></li>
           </ul>
         </section>
       </aside>
@@ -134,34 +134,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <a class="logo" href="index.html"><img src="assets/img/logo-claro.png" alt="MJL"></a>
-          <p>Blogs de autores, para leer y escribir con calma.</p>
-        </div>
-        <nav class="footer-links" aria-label="Enlaces del pie de página">
-          <div>
-            <h2>Leer</h2>
-            <a href="explorar.html">Explorar</a>
-            <a href="index.html#temas">Categorías</a>
-            <a href="index.html#autores">Autores</a>
-          </div>
-          <div>
-            <h2>Escribir</h2>
-            <a href="panel/index.html">Mi panel</a>
-            <a href="panel/editor.html">Nueva publicación</a>
-          </div>
-          <div>
-            <h2>Proyecto</h2>
-            <a href="assets/img/CREDITOS.md">Créditos de imágenes</a>
-          </div>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 MJL</span>
-        <span>Proyecto de Sistemas Expertos</span>
-      </div>
+    <div class="container d-flex flex-wrap justify-content-between gap-3 py-4">
+      <span>MJL</span>
+      <span>Elaborado por: Marian, Jade y Luis</span>
     </div>
   </footer>
 

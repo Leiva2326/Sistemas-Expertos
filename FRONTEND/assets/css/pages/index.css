@@ -41,7 +41,7 @@
   min-height: 52px;
   padding-left: 2.9rem;
   border-width: 1px;
-  border-radius: 50px;
+  border-radius: var(--radius-sm);
   font-size: 1rem;
 }
 
@@ -252,43 +252,6 @@
 
 .section-authors {
   background-color: #e8dfd8;
-}
-
-.section-writing {
-  background-color: #f3ece6;
-}
-
-.section-writing p {
-  margin-bottom: .9rem;
-  color: var(--color-muted);
-  font-size: 1.05rem;
-}
-
-.status-sheet {
-  padding: 1.4rem 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-}
-
-.status-sheet-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: .9rem;
-  padding: .9rem 0;
-  border-top: 1px solid var(--color-border);
-}
-
-.status-sheet-row:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.status-sheet-row small {
-  display: block;
-  color: var(--color-muted);
-  font-size: .82rem;
 }
 
 .section-community {

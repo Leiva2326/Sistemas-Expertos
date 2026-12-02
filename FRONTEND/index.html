@@ -57,7 +57,7 @@
             <a class="btn btn-primary btn-lg" href="registro.html">Crear mi blog</a>
             <a class="btn btn-link" href="explorar.html">Explorar artículos</a>
           </div>
-          <form class="search-field hero-search" action="explorar.html" role="search">
+          <form class="search-field position-relative hero-search" action="explorar.html" role="search">
             <i class="bi bi-search"></i>
             <input class="form-control" name="q" type="search" placeholder="Busca por título, autor, categoría o etiqueta" aria-label="Buscar publicaciones">
           </form>
@@ -120,8 +120,8 @@
               <span class="feature-card-category" data-field="category">Categoría</span>
               <h3><a class="stretched-link text-reset text-decoration-none" data-field="link" href="articulo.html?slug=">Título de la publicación</a></h3>
               <p data-field="excerpt">Resumen de la publicación.</p>
-              <div class="feature-card-footer">
-                <div class="feature-card-author">
+              <div class="feature-card-footer d-flex flex-wrap align-items-center gap-3">
+                <div class="feature-card-author d-flex align-items-center gap-2 me-auto">
                   <span class="avatar" data-field="authorInitials">AA</span>
                   <span><b data-field="authorName">Nombre del autor</b><small>@<span data-field="username">usuario</span>, <span data-field="publishedAt">fecha</span></small></span>
                 </div>
@@ -135,13 +135,13 @@
         <template id="recent-post-template">
           <a class="post-card reveal" data-field="link" href="articulo.html?slug=">
             <div class="post-card-image"><img class="cover" data-field="coverUrl" src="" alt=""></div>
-            <div class="post-card-body">
-              <div class="post-card-top">
+            <div class="post-card-body d-flex flex-column flex-grow-1 gap-2">
+              <div class="post-card-top d-flex justify-content-between align-items-center small fw-bold">
                 <span data-field="category">Categoría</span>
                 <span class="like-count"><i class="bi bi-heart"></i><span data-field="likes">0</span></span>
               </div>
               <h3 data-field="title">Título de la publicación</h3>
-              <div class="post-card-meta"><span class="avatar avatar-sm" data-field="authorInitials">AA</span><span><span data-field="authorName">Nombre del autor</span>, <span data-field="publishedAt">fecha</span></span></div>
+              <div class="post-card-meta d-flex align-items-center gap-2 mt-auto pt-2 text-muted small"><span class="avatar avatar-sm" data-field="authorInitials">AA</span><span><span data-field="authorName">Nombre del autor</span>, <span data-field="publishedAt">fecha</span></span></div>
             </div>
           </a>
         </template>
@@ -220,7 +220,7 @@
           <div class="col-md-6 col-lg-4">
             <article class="author-card reveal">
               <img class="cover author-card-cover" data-field="coverUrl" src="" alt="">
-              <div class="author-card-body">
+              <div class="author-card-body d-flex flex-column flex-grow-1">
                 <div class="author-card-head">
                   <span class="avatar avatar-lg" data-field="authorInitials">AA</span>
                   <div>
@@ -230,7 +230,7 @@
                 </div>
                 <p class="author-card-description" data-field="description">Descripción del blog.</p>
                 <p class="author-card-label">Lo último</p>
-                <div class="author-card-posts" data-field="latestPosts"></div>
+                <div class="author-card-posts d-flex flex-column gap-2" data-field="latestPosts"></div>
                 <a class="btn btn-outline-secondary btn-sm" data-field="blogLink" href="blog.html?slug=">Visitar el blog</a>
               </div>
             </article>
@@ -274,34 +274,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <a class="logo" href="index.html"><img src="assets/img/logo-claro.png" alt="MJL"></a>
-          <p>Blogs de autores, para leer y escribir con calma.</p>
-        </div>
-        <nav class="footer-links" aria-label="Enlaces del pie de página">
-          <div>
-            <h2>Leer</h2>
-            <a href="explorar.html">Explorar</a>
-            <a href="index.html#temas">Categorías</a>
-            <a href="index.html#autores">Autores</a>
-          </div>
-          <div>
-            <h2>Escribir</h2>
-            <a href="registro.html">Crear mi blog</a>
-            <a href="login.html">Iniciar sesión</a>
-          </div>
-          <div>
-            <h2>Proyecto</h2>
-            <a href="assets/img/CREDITOS.md">Créditos de imágenes</a>
-          </div>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>MJL</span>
-        <span>Elaborado por: Marian, Jade y Luis</span>
-      </div>
+    <div class="container d-flex flex-wrap justify-content-between gap-3 py-4">
+      <span>MJL</span>
+      <span>Elaborado por: Marian, Jade y Luis</span>
     </div>
   </footer>
 

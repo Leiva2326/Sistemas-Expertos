@@ -15,9 +15,6 @@
 }
 
 .auth-form {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   padding: 2.75rem max(5vw, 16px);
 }
 
@@ -61,7 +58,7 @@
   position: relative;
   margin: 18px max(2vw, 16px) 18px 0;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   background-color: var(--color-dark);
 }
 
@@ -147,4 +144,11 @@
 .auth-carousel .carousel-indicators .active {
   width: 40px;
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-carousel .cover,
+  .auth-carousel-caption {
+    transition: none;
+  }
 }

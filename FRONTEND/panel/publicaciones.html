@@ -36,9 +36,10 @@
           <a class="sidebar-link" href="index.html">Resumen</a>
 
           <div class="sidebar-title">Contenido</div>
+          <p class="sidebar-note">Se activan cuando crees tu blog.</p>
           <a class="sidebar-link active" href="publicaciones.html" aria-current="page">Publicaciones</a>
-          <a class="sidebar-link" href="comentarios.html">Comentarios</a>
-          <a class="sidebar-link" href="editor.html">Nueva publicación</a>
+          <a class="sidebar-link disabled" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios</a>
+          <a class="sidebar-link disabled" href="editor.html" aria-disabled="true" tabindex="-1">Nueva publicación</a>
 
           <div class="sidebar-title">Cuenta</div>
           <a class="sidebar-link" href="perfil.html">Perfil</a>
@@ -72,7 +73,7 @@
       </div>
 
       <section id="posts-section" hidden>
-        <div class="tabs-bar">
+        <div class="tabs-bar mb-3 border-bottom">
           <nav class="nav nav-underline" aria-label="Filtrar por estado">
             <a class="nav-link active" aria-current="page" href="publicaciones.html">Todas<small data-field="countAll">0</small></a>
             <a class="nav-link" href="publicaciones.html?estado=publicado">Publicadas<small data-field="countPublished">0</small></a>
@@ -82,7 +83,7 @@
         </div>
 
         <form class="d-flex flex-wrap justify-content-between gap-2 mb-3" role="search">
-          <div class="search-field flex-grow-1" style="max-width: 340px">
+          <div class="search-field position-relative flex-grow-1" style="max-width: 340px">
             <i class="bi bi-search"></i>
             <input class="form-control form-control-sm" name="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título">
           </div>
@@ -108,7 +109,7 @@
               <tbody id="posts-table-body"></tbody>
             </table>
           </div>
-          <div class="table-footer">
+          <div class="table-footer d-flex flex-wrap justify-content-between gap-2 px-3 py-3 border-top text-muted small">
             <span>Mostrando <span data-field="shown">0</span> de <span data-field="total">0</span></span>
             <span>Archivar no borra: puedes restaurar desde Archivadas.</span>
           </div>
@@ -118,7 +119,7 @@
       <template id="post-row-template">
         <tr>
           <td>
-            <div class="post-cell">
+            <div class="post-cell d-flex align-items-center gap-3">
               <img class="cover" data-field="coverUrl" src="" alt="">
               <div><b data-field="title">Título de la publicación</b><small data-field="categoryAndTags">Categoría, #etiqueta</small></div>
             </div>
