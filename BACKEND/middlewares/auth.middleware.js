@@ -100,8 +100,20 @@ const verificarSesion = async (req, res, next) => {
     }
 };
 
+const verificarAdmin = (req, res, next) => {
+    if (req.session.usuario.role !== 'admin') {
+        return res.status(403).json({
+            success: false,
+            message: 'Solo el administrador puede hacer esto'
+        });
+    }
+
+    next();
+};
+
 module.exports = {
     validarRegistro,
     validarLogin,
-    verificarSesion
+    verificarSesion,
+    verificarAdmin
 };
