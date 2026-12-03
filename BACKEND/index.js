@@ -11,6 +11,8 @@ app.use(express.json());
 // Conectar MongoDB
 conectarDB();
 
+const authRoutes = require('./routes/auth.routes');
+
 // Rutas
 app.get('/api', (req, res) => {
     res.status(200).json({
@@ -18,6 +20,8 @@ app.get('/api', (req, res) => {
         message: 'APIS de MJL funcionando'
     });
 });
+
+app.use('/api/auth', authRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;

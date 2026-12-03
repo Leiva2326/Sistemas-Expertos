@@ -1,0 +1,57 @@
+
+const validarPassword = (password) => {
+    const letras = 'abcdefghijklmnñopqrstuvwxyz';
+    const numeros = '0123456789';
+
+    let tieneLetra = false;
+    let tieneNumero = false;
+    let tieneEspecial = false;
+
+    for (let caracter of password.toLowerCase()) {
+        if (letras.includes(caracter)) {
+            tieneLetra = true;
+        } else if (numeros.includes(caracter)) {
+            tieneNumero = true;
+        } else if (caracter !== ' ') {
+            tieneEspecial = true;
+        }
+    }
+
+    return password.length >= 6 && tieneLetra && tieneNumero && tieneEspecial;
+};
+
+const validarRegistro = (req, res, next) => {
+    const datos = req.body || {};
+
+    const name = String(datos.name || '').trim();
+    const username = String(datos.username || '').trim().toLowerCase();
+    const email = String(datos.email || '').trim().toLowerCase();
+    const password = String(datos.password || '');
+
+    let message = '';
+
+    if (name.length < 3 || name.length > 80) {
+        message = 'El nombre debe tener entre 3 y 80 caracteres';
+    } else if (username.length < 3 || username.length > 30 || username.includes(' ')) {
+        message = 'El nombre de usuario debe tener entre 3 y 30 caracteres, sin espacios';
+    } else if (!email.includes('@') || !email.includes('.') || email.includes(' ')) {
+        message = 'El correo no es válido';
+    } else if (!validarPassword(password)) {
+        message = 'La contraseña debe tener al menos 6 caracteres, con letras, números y un carácter especial';
+    }
+
+    if (message !== '') {
+        return res.status(400).json({
+            success: false,
+            message: message
+        });
+    }
+
+    req.body = { name, username, email, password };
+
+    next();
+};
+
+module.exports = {
+    validarRegistro
+};
