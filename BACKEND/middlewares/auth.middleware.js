@@ -1,3 +1,4 @@
+const authService = require('../services/auth.service');
 
 const validarPassword = (password) => {
     const letras = 'abcdefghijklmnñopqrstuvwxyz';
@@ -52,6 +53,55 @@ const validarRegistro = (req, res, next) => {
     next();
 };
 
+const validarLogin = (req, res, next) => {
+    const datos = req.body || {};
+
+    const email = String(datos.email || '').trim().toLowerCase();
+    const password = String(datos.password || '');
+
+    if (email === '' || password === '') {
+        return res.status(400).json({
+            success: false,
+            message: 'Debes escribir tu correo y tu contraseña'
+        });
+    }
+
+    req.body = { email, password };
+
+    next();
+};
+
+const verificarSesion = async (req, res, next) => {
+    if (!req.session.usuario) {
+        return res.status(401).json({
+            success: false,
+            message: 'Debes iniciar sesión'
+        });
+    }
+
+    try {
+        const usuario = await authService.obtenerUsuarioPorId(req.session.usuario.id);
+
+        if (!usuario || usuario.status === 'inactive') {
+            return res.status(403).json({
+                success: false,
+                message: 'Tu cuenta está desactivada'
+            });
+        }
+
+        next();
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudo verificar la sesión'
+        });
+    }
+};
+
 module.exports = {
-    validarRegistro
+    validarRegistro,
+    validarLogin,
+    verificarSesion
 };

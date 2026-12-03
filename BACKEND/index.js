@@ -1,12 +1,19 @@
 require('dotenv').config();
 
 const express = require('express');
-
+const session = require('express-session');
 const conectarDB = require('./config/database');
 
 const app = express();
 
 app.use(express.json());
+
+// Para mantener una sola sesión activa, sin tener que escribir una api-key a cada petición de postman
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false
+}));
 
 // Conectar MongoDB
 conectarDB();

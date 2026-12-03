@@ -22,6 +22,33 @@ const registrarUsuario = async (datosUsuario) => {
     };
 };
 
+const iniciarSesion = async (email, password) => {
+    const usuario = await User.findOne({ email: email });
+    if (!usuario) {
+        return null;
+    }
+    const passwordCorrecta = await bcrypt.compare(password, usuario.passwordHash);
+    if (!passwordCorrecta) {
+        return null;
+    }
+    return {
+        _id: usuario._id,
+        name: usuario.name,
+        username: usuario.username,
+        email: usuario.email,
+        role: usuario.role,
+        status: usuario.status
+    };
+};
+
+const obtenerUsuarioPorId = async (id) => {
+    const usuario = await User.findOne({ _id: id }).select('-passwordHash');
+
+    return usuario;
+};
+
 module.exports = {
-    registrarUsuario
+    registrarUsuario,
+    iniciarSesion,
+    obtenerUsuarioPorId
 };
