@@ -94,9 +94,17 @@
         </div>
 
         <div class="mb-4">
+          <div class="d-flex justify-content-between align-items-baseline">
+            <label class="form-label" for="profile-bio">Biografía</label>
+            <span class="form-text m-0"><span id="bio-count">0</span> / 160</span>
+          </div>
+          <textarea class="form-control" id="profile-bio" name="bio" rows="4" maxlength="160" data-count="bio-count"></textarea>
+        </div>
+
+        <div class="mb-4">
           <label class="form-label" for="profile-email">Correo</label>
           <input class="form-control" id="profile-email" type="email" value="andrea.mejia@correo.com" readonly>
-          <div class="form-text">El correo no se puede cambiar desde el panel.</div>
+          <div class="form-text">El correo no se puede cambiar.</div>
         </div>
 
         <div class="d-flex justify-content-end gap-2">
