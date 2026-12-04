@@ -177,10 +177,49 @@ const validarEstado = (req, res, next) => {
     next();
 };
 
+// para que el admin oculte o restaure una publicación
+const validarModeracion = async (req, res, next) => {
+    const datos = req.body || {};
+
+    if (datos.status !== 'hidden' && datos.status !== 'published') {
+        return res.status(400).json({
+            success: false,
+            message: 'El estado debe ser hidden o published'
+        });
+    }
+
+    try {
+        let publicacion = null;
+
+        if (mongoose.isValidObjectId(req.params.id)) {
+            publicacion = await postService.obtenerPublicacionPorId(req.params.id);
+        }
+
+        if (!publicacion || publicacion.status === 'draft' || publicacion.status === 'archived') {
+            return res.status(404).json({
+                success: false,
+                message: 'No se encontró la publicación'
+            });
+        }
+
+        req.publicacion = publicacion;
+
+        next();
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudo obtener la publicación'
+        });
+    }
+};
+
 module.exports = {
     verificarAutor,
     verificarPublicada,
     verificarNoOculta,
     validarPublicacion,
-    validarEstado
+    validarEstado,
+    validarModeracion
 };

@@ -1,5 +1,6 @@
 const postService = require('../services/posts.service');
 const blogService = require('../services/blogs.service');
+const reportService = require('../services/reports.service');
 
 const obtenerPublicaciones = async (req, res) => {
 
@@ -178,6 +179,52 @@ const cambiarEstado = async (req, res) => {
     }
 };
 
+const obtenerTodasLasPublicaciones = async (req, res) => {
+
+    try {
+        const publicaciones = await postService.obtenerTodasLasPublicaciones();
+
+        res.status(200).json({
+            success: true,
+            total: publicaciones.length,
+            data: publicaciones
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudieron obtener las publicaciones'
+        });
+    }
+};
+
+const moderarPublicacion = async (req, res) => {
+
+    try {
+        const publicacionActualizada = await postService.cambiarEstado(req.publicacion, req.body.status);
+
+        if (req.body.status === 'hidden') {
+            await reportService.resolverReportes('post', req.publicacion._id, req.session.usuario.id);
+        }
+
+        res.status(200).json({
+            success: true,
+            message: req.body.status === 'hidden'
+                ? 'La publicación se ha ocultado correctamente'
+                : 'La publicación se ha restaurado correctamente',
+            data: publicacionActualizada
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudo moderar la publicación'
+        });
+    }
+};
+
 module.exports = {
     obtenerPublicaciones,
     obtenerPublicacionPorSlug,
@@ -186,5 +233,7 @@ module.exports = {
     obtenerMiPublicacion,
     crearPublicacion,
     actualizarPublicacion,
-    cambiarEstado
+    cambiarEstado,
+    obtenerTodasLasPublicaciones,
+    moderarPublicacion
 };

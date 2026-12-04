@@ -2,6 +2,7 @@ const Post = require('../models/Post');
 const slugService = require('./slug.service');
 const commentService = require('./comments.service');
 const reactionService = require('./reactions.service');
+const reportService = require('./reports.service');
 
 // Agrega cuántos "me gusta" y comentarios tiene cada publicación
 const agregarTotales = async (publicaciones) => {
@@ -130,6 +131,26 @@ const obtenerMisPublicaciones = async (idUsuario) => {
     return await agregarTotales(publicaciones);
 };
 
+// para el admin, sin borradores ni archivadas
+const obtenerTodasLasPublicaciones = async () => {
+    const publicaciones = await Post.find({ status: { $in: ['published', 'hidden'] } })
+        .select('-content')
+        .populate('blogId', 'name slug')
+        .populate('authorId', 'name username')
+        .populate('categoryId', 'name slug')
+        .sort({ publishedAt: -1 });
+
+    const resultado = [];
+
+    for (let publicacion of publicaciones) {
+        const reportCount = await reportService.contarReportes('post', publicacion._id);
+
+        resultado.push({ ...publicacion.toObject(), reportCount: reportCount });
+    }
+
+    return resultado;
+};
+
 const obtenerPublicacionPorId = async (id) => {
     const publicacion = await Post.findOne({ _id: id });
 
@@ -186,6 +207,7 @@ module.exports = {
     obtenerPublicacionPublicada,
     obtenerEtiquetas,
     obtenerMisPublicaciones,
+    obtenerTodasLasPublicaciones,
     obtenerPublicacionPorId,
     crearPublicacion,
     actualizarPublicacion,

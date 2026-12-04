@@ -1,5 +1,6 @@
 const Comment = require('../models/Comment');
 const Post = require('../models/Post');
+const reportService = require('./reports.service');
 
 // comentarios visibles
 const obtenerComentariosPorPublicacion = async (idPublicacion) => {
@@ -41,7 +42,15 @@ const obtenerComentarios = async () => {
         .populate('postId', 'title slug status')
         .sort({ createdAt: -1 });
 
-    return comentarios;
+    const resultado = [];
+
+    for (let comentario of comentarios) {
+        const reportCount = await reportService.contarReportes('comment', comentario._id);
+
+        resultado.push({ ...comentario.toObject(), reportCount: reportCount });
+    }
+
+    return resultado;
 };
 
 const obtenerMisComentarios = async (idUsuario) => {

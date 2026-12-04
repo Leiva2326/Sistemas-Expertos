@@ -13,6 +13,10 @@ router.post('/', authMiddleware.verificarSesion, postMiddleware.validarPublicaci
 router.put('/:id', authMiddleware.verificarSesion, postMiddleware.verificarAutor, postMiddleware.verificarNoOculta, postMiddleware.validarPublicacion, postController.actualizarPublicacion);
 router.put('/:id/status', authMiddleware.verificarSesion, postMiddleware.verificarAutor, postMiddleware.verificarNoOculta, postMiddleware.validarEstado, postController.cambiarEstado);
 
+// Para el admin
+router.get('/all', authMiddleware.verificarSesion, authMiddleware.verificarAdmin, postController.obtenerTodasLasPublicaciones);
+router.put('/:id/moderate', authMiddleware.verificarSesion, authMiddleware.verificarAdmin, postMiddleware.validarModeracion, postController.moderarPublicacion);
+
 // Para todos
 router.get('/', postController.obtenerPublicaciones);
 router.get('/tags', postController.obtenerEtiquetas);

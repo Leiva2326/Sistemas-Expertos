@@ -1,4 +1,5 @@
 const commentService = require('../services/comments.service');
+const reportService = require('../services/reports.service');
 
 const obtenerComentariosPorPublicacion = async (req, res) => {
 
@@ -85,6 +86,10 @@ const cambiarEstado = async (req, res) => {
 
     try {
         const comentarioActualizado = await commentService.cambiarEstado(req.params.id, req.body.status);
+
+        if (req.body.status === 'hidden' && req.session.usuario.role === 'admin') {
+            await reportService.resolverReportes('comment', req.params.id, req.session.usuario.id);
+        }
 
         res.status(200).json({
             success: true,
