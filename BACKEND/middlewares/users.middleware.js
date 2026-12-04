@@ -28,6 +28,7 @@ const validarPerfil = (req, res, next) => {
     const name = String(datos.name || '').trim();
     const username = String(datos.username || '').trim().toLowerCase();
     const bio = String(datos.bio || '').trim();
+    const avatarUrl = String(datos.avatarUrl || '').trim();
 
     let message = '';
 
@@ -46,7 +47,7 @@ const validarPerfil = (req, res, next) => {
         });
     }
 
-    req.body = { name, username, bio };
+    req.body = { name, username, bio, avatarUrl };
 
     next();
 };

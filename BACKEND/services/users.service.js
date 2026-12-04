@@ -44,7 +44,8 @@ const actualizarMiPerfil = async (idUsuario, datosPerfil) => {
         {
             name: datosPerfil.name,
             username: datosPerfil.username,
-            bio: datosPerfil.bio
+            bio: datosPerfil.bio,
+            avatarUrl: datosPerfil.avatarUrl
         },
         { returnDocument: 'after' }
     ).select('-passwordHash');
