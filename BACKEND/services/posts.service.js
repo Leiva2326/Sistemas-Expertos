@@ -1,5 +1,21 @@
 const Post = require('../models/Post');
 const slugService = require('./slug.service');
+const commentService = require('./comments.service');
+const reactionService = require('./reactions.service');
+
+// Agrega cuántos "me gusta" y comentarios tiene cada publicación
+const agregarTotales = async (publicaciones) => {
+    const resultado = [];
+
+    for (let publicacion of publicaciones) {
+        const likes = await reactionService.contarMeGusta(publicacion._id);
+        const commentCount = await commentService.contarComentarios(publicacion._id);
+
+        resultado.push({ ...publicacion.toObject(), likes: likes, commentCount: commentCount });
+    }
+
+    return resultado;
+};
 
 // Publicaciones que cualquiera puede ver: el artículo, su blog y su autor deben estar activos
 const obtenerPublicaciones = async (filtros) => {
@@ -53,6 +69,14 @@ const obtenerPublicaciones = async (filtros) => {
         });
     }
 
+    publicaciones = await agregarTotales(publicaciones);
+
+    if (filtros.orden === 'populares') {
+        publicaciones.sort((a, b) => b.likes - a.likes);
+    } else if (filtros.orden === 'comentados') {
+        publicaciones.sort((a, b) => b.commentCount - a.commentCount);
+    }
+
     return publicaciones;
 };
 
@@ -61,6 +85,20 @@ const obtenerPublicacionPorSlug = async (slug) => {
         .populate('blogId', 'name slug status')
         .populate('authorId', 'name username bio avatarUrl status')
         .populate('categoryId', 'name slug');
+
+    if (!publicacion || publicacion.blogId.status === 'inactive' || publicacion.authorId.status === 'inactive') {
+        return null;
+    }
+
+    const resultado = await agregarTotales([publicacion]);
+
+    return resultado[0];
+};
+
+const obtenerPublicacionPublicada = async (id) => {
+    const publicacion = await Post.findOne({ _id: id, status: 'published' })
+        .populate('blogId', 'status')
+        .populate('authorId', 'status');
 
     if (!publicacion || publicacion.blogId.status === 'inactive' || publicacion.authorId.status === 'inactive') {
         return null;
@@ -89,7 +127,7 @@ const obtenerMisPublicaciones = async (idUsuario) => {
         .populate('categoryId', 'name slug')
         .sort({ updatedAt: -1 });
 
-    return publicaciones;
+    return await agregarTotales(publicaciones);
 };
 
 const obtenerPublicacionPorId = async (id) => {
@@ -145,6 +183,7 @@ const cambiarEstado = async (publicacion, status) => {
 module.exports = {
     obtenerPublicaciones,
     obtenerPublicacionPorSlug,
+    obtenerPublicacionPublicada,
     obtenerEtiquetas,
     obtenerMisPublicaciones,
     obtenerPublicacionPorId,

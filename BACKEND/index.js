@@ -22,6 +22,8 @@ const authRoutes = require('./routes/auth.routes');
 const categoryRoutes = require('./routes/categories.routes');
 const blogRoutes = require('./routes/blogs.routes');
 const postRoutes = require('./routes/posts.routes');
+const commentRoutes = require('./routes/comments.routes');
+const reactionRoutes = require('./routes/reactions.routes');
 
 // Rutas
 app.get('/api', (req, res) => {
@@ -35,6 +37,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/blogs', blogRoutes);
 app.use('/api/posts', postRoutes);
+app.use('/api/comments', commentRoutes);
+app.use('/api/reactions', reactionRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;

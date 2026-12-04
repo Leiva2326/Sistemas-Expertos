@@ -40,6 +40,35 @@ const verificarAutor = async (req, res, next) => {
     }
 };
 
+// Solo se puede comentar o dar "me gusta" en lo que está publicado
+const verificarPublicada = async (req, res, next) => {
+    try {
+        let publicacion = null;
+
+        if (mongoose.isValidObjectId(req.params.id)) {
+            publicacion = await postService.obtenerPublicacionPublicada(req.params.id);
+        }
+
+        if (!publicacion) {
+            return res.status(404).json({
+                success: false,
+                message: 'No se encontró la publicación'
+            });
+        }
+
+        req.publicacion = publicacion;
+
+        next();
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudo obtener la publicación'
+        });
+    }
+};
+
 const verificarNoOculta = (req, res, next) => {
     if (req.publicacion.status === 'hidden') {
         return res.status(403).json({
@@ -150,6 +179,7 @@ const validarEstado = (req, res, next) => {
 
 module.exports = {
     verificarAutor,
+    verificarPublicada,
     verificarNoOculta,
     validarPublicacion,
     validarEstado
