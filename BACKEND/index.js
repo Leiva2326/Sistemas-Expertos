@@ -28,6 +28,8 @@ const reactionRoutes = require('./routes/reactions.routes');
 const userRoutes = require('./routes/users.routes');
 const reportRoutes = require('./routes/reports.routes');
 const uploadRoutes = require('./routes/uploads.routes');
+const summaryRoutes = require('./routes/summary.routes');
+const errorMiddleware = require('./middlewares/error.middleware');
 
 // Rutas
 app.get('/api', (req, res) => {
@@ -46,9 +48,16 @@ app.use('/api/reactions', reactionRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/uploads', uploadRoutes);
+app.use('/api/summary', summaryRoutes);
+app.use('/api', errorMiddleware.rutaNoEncontrada);
 
 // imágenes subidas
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// pantallas del frontend
+app.use(express.static(path.join(__dirname, '../FRONTEND')));
+
+app.use(errorMiddleware.manejarErrores);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;
