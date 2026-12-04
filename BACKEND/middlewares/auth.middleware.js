@@ -89,6 +89,9 @@ const verificarSesion = async (req, res, next) => {
             });
         }
 
+        // por si el administrador le cambió el rol mientras tenía la sesión abierta
+        req.session.usuario.role = usuario.role;
+
         next();
 
     } catch (error) {
