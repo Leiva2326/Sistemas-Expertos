@@ -152,11 +152,40 @@ const cambiarEstado = async (req, res) => {
     }
 };
 
+// no se borra, solamente se desactiva
+const eliminarCategoria = async (req, res) => {
+
+    try {
+        const categoriaEliminada = await categoryService.cambiarEstado(req.params.id, 'inactive');
+
+        if (!categoriaEliminada) {
+            return res.status(404).json({
+                success: false,
+                message: 'No se encontró la categoría'
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: 'La categoría se ha eliminado correctamente',
+            data: categoriaEliminada
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudo eliminar la categoría'
+        });
+    }
+};
+
 module.exports = {
     obtenerCategoriasActivas,
     obtenerCategorias,
     obtenerCategoriaPorId,
     crearCategoria,
     actualizarCategoria,
-    cambiarEstado
+    cambiarEstado,
+    eliminarCategoria
 };

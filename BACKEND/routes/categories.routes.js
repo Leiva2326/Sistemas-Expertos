@@ -15,5 +15,6 @@ router.get('/:id', categoryMiddleware.validarId, categoryController.obtenerCateg
 router.post('/', categoryMiddleware.validarCategoria, categoryController.crearCategoria);
 router.put('/:id', categoryMiddleware.validarId, categoryMiddleware.validarCategoria, categoryController.actualizarCategoria);
 router.put('/:id/status', categoryMiddleware.validarId, categoryMiddleware.validarEstado, categoryController.cambiarEstado);
+router.delete('/:id', categoryMiddleware.validarId, categoryController.eliminarCategoria);
 
 module.exports = router;
