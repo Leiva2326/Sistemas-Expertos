@@ -1,6 +1,89 @@
 const Post = require('../models/Post');
 const slugService = require('./slug.service');
 
+// Publicaciones que cualquiera puede ver: el artículo, su blog y su autor deben estar activos
+const obtenerPublicaciones = async (filtros) => {
+    const condiciones = { status: 'published' };
+    const orden = filtros.orden === 'antiguos' ? 1 : -1;
+
+    if (filtros.etiqueta) {
+        condiciones.tags = String(filtros.etiqueta).toLowerCase();
+    }
+
+    if (Number(filtros.fecha) > 0) {
+        const desde = new Date();
+        desde.setDate(desde.getDate() - Number(filtros.fecha));
+        condiciones.publishedAt = { $gte: desde };
+    }
+
+    let publicaciones = await Post.find(condiciones)
+        .select('-content')
+        .populate('blogId', 'name slug status')
+        .populate('authorId', 'name username avatarUrl status')
+        .populate('categoryId', 'name slug')
+        .sort({ publishedAt: orden });
+
+    publicaciones = publicaciones.filter((publicacion) =>
+        publicacion.blogId.status === 'active' && publicacion.authorId.status === 'active'
+    );
+
+    if (filtros.categoria) {
+        publicaciones = publicaciones.filter((publicacion) =>
+            publicacion.categoryId && publicacion.categoryId.slug === filtros.categoria
+        );
+    }
+
+    if (filtros.blog) {
+        publicaciones = publicaciones.filter((publicacion) => publicacion.blogId.slug === filtros.blog);
+    }
+
+    if (filtros.autor) {
+        publicaciones = publicaciones.filter((publicacion) => publicacion.authorId.username === filtros.autor);
+    }
+
+    if (filtros.q) {
+        // crearSlug quita tildes y mayúsculas, así "copan" también encuentra "Copán"
+        const busqueda = slugService.crearSlug(String(filtros.q));
+
+        publicaciones = publicaciones.filter((publicacion) => {
+            const categoria = publicacion.categoryId ? publicacion.categoryId.name : '';
+            const texto = `${publicacion.title} ${publicacion.authorId.name} ${categoria} ${publicacion.tags.join(' ')}`;
+
+            return slugService.crearSlug(texto).includes(busqueda);
+        });
+    }
+
+    return publicaciones;
+};
+
+const obtenerPublicacionPorSlug = async (slug) => {
+    const publicacion = await Post.findOne({ slug: slug, status: 'published' })
+        .populate('blogId', 'name slug status')
+        .populate('authorId', 'name username bio avatarUrl status')
+        .populate('categoryId', 'name slug');
+
+    if (!publicacion || publicacion.blogId.status === 'inactive' || publicacion.authorId.status === 'inactive') {
+        return null;
+    }
+
+    return publicacion;
+};
+
+const obtenerEtiquetas = async () => {
+    const publicaciones = await obtenerPublicaciones({});
+    const etiquetas = [];
+
+    for (let publicacion of publicaciones) {
+        for (let etiqueta of publicacion.tags) {
+            if (!etiquetas.includes(etiqueta)) {
+                etiquetas.push(etiqueta);
+            }
+        }
+    }
+
+    return etiquetas.sort();
+};
+
 const obtenerMisPublicaciones = async (idUsuario) => {
     const publicaciones = await Post.find({ authorId: idUsuario })
         .populate('categoryId', 'name slug')
@@ -60,6 +143,9 @@ const cambiarEstado = async (publicacion, status) => {
 };
 
 module.exports = {
+    obtenerPublicaciones,
+    obtenerPublicacionPorSlug,
+    obtenerEtiquetas,
     obtenerMisPublicaciones,
     obtenerPublicacionPorId,
     crearPublicacion,

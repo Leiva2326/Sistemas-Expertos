@@ -13,4 +13,9 @@ router.post('/', authMiddleware.verificarSesion, postMiddleware.validarPublicaci
 router.put('/:id', authMiddleware.verificarSesion, postMiddleware.verificarAutor, postMiddleware.verificarNoOculta, postMiddleware.validarPublicacion, postController.actualizarPublicacion);
 router.put('/:id/status', authMiddleware.verificarSesion, postMiddleware.verificarAutor, postMiddleware.verificarNoOculta, postMiddleware.validarEstado, postController.cambiarEstado);
 
+// Para todos
+router.get('/', postController.obtenerPublicaciones);
+router.get('/tags', postController.obtenerEtiquetas);
+router.get('/:slug', postController.obtenerPublicacionPorSlug);
+
 module.exports = router;

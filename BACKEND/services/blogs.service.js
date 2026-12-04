@@ -1,4 +1,5 @@
 const Blog = require('../models/Blog');
+const Post = require('../models/Post');
 const slugService = require('./slug.service');
 
 const obtenerBlogsActivos = async () => {
@@ -26,7 +27,15 @@ const obtenerBlogs = async () => {
         .populate('ownerId', 'name username status')
         .sort({ createdAt: -1 });
 
-    return blogs;
+    const resultado = [];
+
+    for (let blog of blogs) {
+        const postCount = await Post.countDocuments({ blogId: blog._id, status: 'published' });
+
+        resultado.push({ ...blog.toObject(), postCount: postCount });
+    }
+
+    return resultado;
 };
 
 const obtenerMiBlog = async (idUsuario) => {

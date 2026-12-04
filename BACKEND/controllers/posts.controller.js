@@ -1,6 +1,87 @@
 const postService = require('../services/posts.service');
 const blogService = require('../services/blogs.service');
 
+const obtenerPublicaciones = async (req, res) => {
+
+    try {
+        const publicaciones = await postService.obtenerPublicaciones(req.query);
+
+        let pagina = parseInt(req.query.pagina);
+        let limite = parseInt(req.query.limite);
+
+        if (!pagina || pagina < 1) {
+            pagina = 1;
+        }
+
+        if (!limite || limite < 1) {
+            limite = 9;
+        }
+
+        const inicio = (pagina - 1) * limite;
+
+        res.status(200).json({
+            success: true,
+            total: publicaciones.length,
+            pagina: pagina,
+            paginas: Math.ceil(publicaciones.length / limite),
+            data: publicaciones.slice(inicio, inicio + limite)
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudieron obtener las publicaciones'
+        });
+    }
+};
+
+const obtenerPublicacionPorSlug = async (req, res) => {
+
+    try {
+        const publicacion = await postService.obtenerPublicacionPorSlug(req.params.slug);
+
+        if (!publicacion) {
+            return res.status(404).json({
+                success: false,
+                message: 'No se encontró la publicación'
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            data: publicacion
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudo obtener la publicación'
+        });
+    }
+};
+
+const obtenerEtiquetas = async (req, res) => {
+
+    try {
+        const etiquetas = await postService.obtenerEtiquetas();
+
+        res.status(200).json({
+            success: true,
+            total: etiquetas.length,
+            data: etiquetas
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudieron obtener las etiquetas'
+        });
+    }
+};
+
 const obtenerMisPublicaciones = async (req, res) => {
 
     try {
@@ -98,6 +179,9 @@ const cambiarEstado = async (req, res) => {
 };
 
 module.exports = {
+    obtenerPublicaciones,
+    obtenerPublicacionPorSlug,
+    obtenerEtiquetas,
     obtenerMisPublicaciones,
     obtenerMiPublicacion,
     crearPublicacion,

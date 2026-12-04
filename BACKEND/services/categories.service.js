@@ -1,4 +1,5 @@
 const Category = require('../models/Category');
+const Post = require('../models/Post');
 const slugService = require('./slug.service');
 
 const obtenerCategoriasActivas = async () => {
@@ -10,7 +11,15 @@ const obtenerCategoriasActivas = async () => {
 const obtenerCategorias = async () => {
     const categorias = await Category.find().sort({ name: 1 });
 
-    return categorias;
+    const resultado = [];
+
+    for (let categoria of categorias) {
+        const postCount = await Post.countDocuments({ categoryId: categoria._id, status: 'published' });
+
+        resultado.push({ ...categoria.toObject(), postCount: postCount });
+    }
+
+    return resultado;
 };
 
 const obtenerCategoriaPorId = async (id) => {
