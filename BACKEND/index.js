@@ -20,9 +20,11 @@ conectarDB();
 
 const authRoutes = require('./routes/auth.routes');
 const categoryRoutes = require('./routes/categories.routes');
+const blogRoutes = require('./routes/blogs.routes');
+const postRoutes = require('./routes/posts.routes');
 
 // Rutas
-app.get('/api', (res) => {
+app.get('/api', (req, res) => {
     res.status(200).json({
         success: true,
         message: 'APIS de MJL funcionando'
@@ -31,6 +33,8 @@ app.get('/api', (res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
+app.use('/api/blogs', blogRoutes);
+app.use('/api/posts', postRoutes);
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;
