@@ -26,8 +26,8 @@
         <nav class="sidebar-body" aria-label="Panel de administración">
           <a class="logo" href="index.html"><img src="../assets/img/logo.png" alt="MJL"></a>
           <div class="sidebar-user">
-            <span class="avatar" data-field="adminInitials">AM</span>
-            <div><b data-field="adminName">Andrea Mejía</b><small>Administración</small></div>
+            <span class="avatar" id="user-avatar"></span>
+            <div><b id="user-name"></b><small>Administración</small></div>
           </div>
           <a class="sidebar-link" href="../explorar.html" target="_blank" rel="noopener"><span>Ver el sitio <span aria-hidden="true">↗</span></span></a>
 
@@ -40,15 +40,15 @@
 
           <div class="sidebar-title">Moderación</div>
           <a class="sidebar-link active" href="publicaciones.html" aria-current="page">Publicaciones</a>
-          <a class="sidebar-link" href="comentarios.html">Comentarios<span class="sidebar-count"><span data-field="reportedComments">0</span><span class="visually-hidden"> reportados</span></span></a>
-          <a class="sidebar-link" href="reportes.html">Reportes<span class="sidebar-count"><span data-field="pendingReports">0</span><span class="visually-hidden"> pendientes</span></span></a>
+          <a class="sidebar-link" href="comentarios.html">Comentarios<span class="sidebar-count"><span id="reported-comments">0</span><span class="visually-hidden"> reportados</span></span></a>
+          <a class="sidebar-link" href="reportes.html">Reportes<span class="sidebar-count"><span id="pending-reports">0</span><span class="visually-hidden"> pendientes</span></span></a>
 
           <div class="sidebar-title">Configuración</div>
           <a class="sidebar-link" href="categorias.html">Categorías</a>
           <a class="sidebar-link" href="perfil.html">Perfil</a>
 
           <div class="sidebar-footer">
-            <a class="sidebar-link" href="../index.html">Cerrar sesión</a>
+            <a class="sidebar-link" href="../index.html" onclick="cerrarSesion(event)">Cerrar sesión</a>
           </div>
         </nav>
       </div>
@@ -64,7 +64,7 @@
             </ol>
           </nav>
           <h1>Publicaciones</h1>
-          <p>Todas las publicaciones de la comunidad; ocultar una la retira del sitio sin borrarla</p>
+          <p>Todas las publicaciones de la comunidad</p>
         </div>
       </div>
 
@@ -113,7 +113,6 @@
           </div>
           <div class="table-footer d-flex flex-wrap justify-content-between gap-2 px-3 py-3 border-top text-muted small">
             <span>Mostrando <span data-field="shown">0</span> de <span data-field="total">0</span></span>
-            <span>Los borradores solo los ve su autor.</span>
           </div>
         </div>
       </section>
@@ -158,5 +157,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/session.js"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@
 
   <main class="auth-page">
     <div class="auth-form d-flex justify-content-center align-items-center">
-      <form class="needs-validation" id="login-form" novalidate>
+      <form class="needs-validation" id="login-form" onsubmit="iniciarSesion(event)" novalidate>
         <h1>Bienvenido de nuevo</h1>
         <p class="lead-text">Entra para seguir escribiendo donde lo dejaste</p>
 
@@ -55,6 +55,7 @@
           <div class="invalid-feedback">Escribe tu contraseña.</div>
         </div>
 
+        <p class="text-danger small mb-2" id="form-message" role="alert"></p>
         <button class="btn btn-primary w-100" type="submit">Entrar</button>
         <p class="auth-switch">¿Aún no tienes cuenta? <a href="registro.html">Regístrate</a></p>
       </form>
@@ -109,6 +110,9 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/session.js"></script>
   <script src="js/forms.js"></script>
+  <script src="js/login.js"></script>
 </body>
 </html>

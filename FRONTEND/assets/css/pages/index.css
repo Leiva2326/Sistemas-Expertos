@@ -135,7 +135,7 @@
 }
 
 .section-topics {
-  background-color: #8a6b58;
+  background-color: var(--color-accent);
   color: #f3ece6;
 }
 
@@ -251,22 +251,22 @@
 }
 
 .section-authors {
-  background-color: #e8dfd8;
+  background-color: var(--color-surface-alt);
 }
 
 .section-community {
-  background-color: #d9c9bc;
-  color: var(--color-primary);
+  background-color: #4a3a31;
+  color: #e6dcd3;
 }
 
 .section-community .section-title {
   margin-bottom: 1rem;
-  color: #1f1f1f;
+  color: var(--color-surface);
 }
 
 .community-item {
   padding: 1.1rem 0;
-  border-top: 1px solid rgba(43, 33, 28, .14);
+  border-top: 1px solid rgba(245, 237, 228, .2);
   transition: padding .3s;
 }
 
@@ -280,7 +280,7 @@
 }
 
 .community-item b {
-  color: #1f1f1f;
+  color: var(--color-surface);
   font-size: 1.05rem;
 }
 

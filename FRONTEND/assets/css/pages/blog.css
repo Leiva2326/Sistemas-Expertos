@@ -40,11 +40,6 @@
   letter-spacing: -.03em;
 }
 
-.blog-slug {
-  color: var(--color-muted);
-  font-size: .88rem;
-}
-
 .blog-description {
   max-width: 620px;
   margin: .75rem 0 0;
@@ -81,7 +76,7 @@
 }
 
 .blog-post:hover {
-  background-color: rgba(252, 249, 246, .7);
+  background-color: var(--color-surface);
 }
 
 .blog-post-text {

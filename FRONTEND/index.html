@@ -33,9 +33,30 @@
           <li class="nav-item"><a class="nav-link" href="index.html#temas">Categorías</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#autores">Autores</a></li>
         </ul>
-        <div class="d-flex align-items-center gap-4">
-          <a class="header-link" href="login.html">Iniciar sesión</a>
-          <a class="btn btn-primary btn-sm" href="registro.html">Crear mi blog</a>
+        <div id="guest-actions">
+          <div class="d-flex align-items-center gap-4">
+            <a class="header-link" href="login.html">Iniciar sesión</a>
+            <a class="btn btn-primary btn-sm" href="registro.html">Crear mi blog</a>
+          </div>
+        </div>
+        <div id="session-actions" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <a class="btn btn-primary btn-write btn-sm d-inline-flex gap-2" id="write-link" href="panel/editor.html"><i class="bi bi-pencil"></i>Escribir</a>
+            <div class="dropdown">
+              <button class="account-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mi cuenta">
+                <span class="avatar" id="user-avatar"></span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li class="dropdown-header-user border-bottom mb-1"><b id="user-name"></b><br><small class="text-muted">@<span id="user-username"></span></small></li>
+                <li><a class="dropdown-item" id="panel-link" href="panel/index.html">Mi panel</a></li>
+                <li><a class="dropdown-item" id="my-posts-link" href="panel/publicaciones.html">Mis publicaciones</a></li>
+                <li><a class="dropdown-item" id="profile-link" href="panel/perfil.html">Perfil</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="index.html" onclick="cerrarSesion(event)">Cerrar sesión</a></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
@@ -104,47 +125,13 @@
         <div class="section-header">
           <h2 class="section-title">Lo más reciente</h2>
         </div>
-        <div class="empty-state reveal">
+        <div class="empty-state reveal" id="recent-empty" hidden>
           <h3>Todavía no hay artículos publicados</h3>
           <p>¡Sé el primero en publicar! Crea tu blog, escribe tu primer artículo y aparecerá aquí para que otros lo lean.</p>
           <a class="btn btn-primary" href="registro.html">Crear mi blog</a>
         </div>
 
         <div class="recent-grid" id="recent-list" hidden></div>
-
-        <template id="recent-feature-template">
-          <article class="feature-card reveal">
-            <img class="cover" data-field="coverUrl" src="" alt="">
-            <span class="feature-card-badge">Reciente</span>
-            <div class="feature-card-body">
-              <span class="feature-card-category" data-field="category">Categoría</span>
-              <h3><a class="stretched-link text-reset text-decoration-none" data-field="link" href="articulo.html?slug=">Título de la publicación</a></h3>
-              <p data-field="excerpt">Resumen de la publicación.</p>
-              <div class="feature-card-footer d-flex flex-wrap align-items-center gap-3">
-                <div class="feature-card-author d-flex align-items-center gap-2 me-auto">
-                  <span class="avatar" data-field="authorInitials">AA</span>
-                  <span><b data-field="authorName">Nombre del autor</b><small>@<span data-field="username">usuario</span>, <span data-field="publishedAt">fecha</span></small></span>
-                </div>
-                <span class="like-count"><i class="bi bi-heart"></i><span data-field="likes">0</span></span>
-                <a class="btn btn-light btn-sm" data-field="link" href="articulo.html?slug=">Leer artículo</a>
-              </div>
-            </div>
-          </article>
-        </template>
-
-        <template id="recent-post-template">
-          <a class="post-card reveal" data-field="link" href="articulo.html?slug=">
-            <div class="post-card-image"><img class="cover" data-field="coverUrl" src="" alt=""></div>
-            <div class="post-card-body d-flex flex-column flex-grow-1 gap-2">
-              <div class="post-card-top d-flex justify-content-between align-items-center small fw-bold">
-                <span data-field="category">Categoría</span>
-                <span class="like-count"><i class="bi bi-heart"></i><span data-field="likes">0</span></span>
-              </div>
-              <h3 data-field="title">Título de la publicación</h3>
-              <div class="post-card-meta d-flex align-items-center gap-2 mt-auto pt-2 text-muted small"><span class="avatar avatar-sm" data-field="authorInitials">AA</span><span><span data-field="authorName">Nombre del autor</span>, <span data-field="publishedAt">fecha</span></span></div>
-            </div>
-          </a>
-        </template>
       </div>
     </section>
 
@@ -202,44 +189,21 @@
 
     <section class="section section-authors" id="autores">
       <div class="container">
-        <div class="section-header">
-          <div>
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4">
             <h2 class="section-title">Autores que debes descubrir</h2>
-            <p class="section-subtitle">Aquí aparecerán los blogs que más gusten cada semana.</p>
+            <p class="section-subtitle">Los blogs favoritos de la comunidad</p>
+          </div>
+          <div class="col-lg-8">
+            <div class="empty-state reveal" id="authors-empty" hidden>
+              <h3>Todavía no hay blogs</h3>
+              <p>Cuando alguien cree su blog, aparecerá en esta sección. El tuyo puede ser el primero.</p>
+              <a class="btn btn-primary" href="registro.html">Crear mi blog</a>
+            </div>
+
+            <div class="author-list reveal" id="author-list" hidden></div>
           </div>
         </div>
-        <div class="empty-state reveal">
-          <h3>Todavía no hay blogs</h3>
-          <p>Cuando alguien cree su blog, aparecerá en esta sección. El tuyo puede ser el primero.</p>
-          <a class="btn btn-primary" href="registro.html">Crear mi blog</a>
-        </div>
-
-        <div class="row g-4" id="author-list" hidden></div>
-
-        <template id="author-card-template">
-          <div class="col-md-6 col-lg-4">
-            <article class="author-card reveal">
-              <img class="cover author-card-cover" data-field="coverUrl" src="" alt="">
-              <div class="author-card-body d-flex flex-column flex-grow-1">
-                <div class="author-card-head">
-                  <span class="avatar avatar-lg" data-field="authorInitials">AA</span>
-                  <div>
-                    <h3 data-field="blogName">Nombre del blog</h3>
-                    <a data-field="authorLink" href="autor.html?usuario="><span data-field="authorName">Nombre del autor</span> <span>@<span data-field="username">usuario</span></span></a>
-                  </div>
-                </div>
-                <p class="author-card-description" data-field="description">Descripción del blog.</p>
-                <p class="author-card-label">Lo último</p>
-                <div class="author-card-posts d-flex flex-column gap-2" data-field="latestPosts"></div>
-                <a class="btn btn-outline-secondary btn-sm" data-field="blogLink" href="blog.html?slug=">Visitar el blog</a>
-              </div>
-            </article>
-          </div>
-        </template>
-
-        <template id="author-post-template">
-          <a data-field="link" href="articulo.html?slug="><img class="cover" data-field="coverUrl" src="" alt=""><span><b data-field="title">Título</b><small data-field="publishedAt">fecha</small></span></a>
-        </template>
       </div>
     </section>
 
@@ -250,8 +214,8 @@
             <h2 class="section-title">Una comunidad que lee y conversa</h2>
             <p>Cada blog tiene su voz. Los lectores comentan, dan me gusta y descubren a quien escribe sobre lo mismo que ellos.</p>
             <div class="d-flex flex-wrap gap-3 mt-4">
-              <a class="btn btn-primary" href="explorar.html">Explorar publicaciones</a>
-              <a class="btn btn-outline-secondary" href="registro.html">Crear mi blog</a>
+              <a class="btn btn-light" href="explorar.html">Explorar publicaciones</a>
+              <a class="btn btn-outline-light" href="registro.html">Crear mi blog</a>
             </div>
           </div>
           <div class="col-lg-7 reveal">
@@ -281,5 +245,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/inicio.js"></script>
 </body>
 </html>

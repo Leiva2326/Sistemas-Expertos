@@ -26,8 +26,8 @@
         <nav class="sidebar-body" aria-label="Panel del autor">
           <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
           <div class="sidebar-user">
-            <span class="avatar" style="background-color: #c47f5e">LR</span>
-            <div><b>Lucía Ramos</b><small>Sin blog todavía</small></div>
+            <span class="avatar" style="background-color: #c47f5e" id="user-avatar"></span>
+            <div><b id="user-name"></b><small id="sidebar-blog">Sin blog todavía</small></div>
           </div>
           <a class="sidebar-link" href="../explorar.html">Explorar</a>
 
@@ -35,17 +35,17 @@
           <a class="sidebar-link" href="index.html">Resumen</a>
 
           <div class="sidebar-title">Contenido</div>
-          <p class="sidebar-note">Se activan cuando crees tu blog.</p>
-          <a class="sidebar-link active" href="publicaciones.html" aria-current="page">Publicaciones</a>
-          <a class="sidebar-link disabled" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios<span class="sidebar-count"><span data-field="newComments">0</span><span class="visually-hidden"> nuevos</span></span></a>
-          <a class="sidebar-link disabled" href="editor.html" aria-disabled="true" tabindex="-1">Nueva publicación</a>
+          <p class="sidebar-note" id="sidebar-note">Se activan cuando crees tu blog.</p>
+          <a class="sidebar-link active" id="link-posts" href="publicaciones.html" aria-current="page">Publicaciones</a>
+          <a class="sidebar-link disabled" id="link-comments" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios<span class="sidebar-count"><span id="new-comments">0</span><span class="visually-hidden"> nuevos</span></span></a>
+          <a class="sidebar-link disabled" id="link-editor" href="editor.html" aria-disabled="true" tabindex="-1">Nueva publicación</a>
 
           <div class="sidebar-title">Cuenta</div>
           <a class="sidebar-link" href="perfil.html">Perfil</a>
           <a class="sidebar-link" href="blog.html">Mi blog</a>
 
           <div class="sidebar-footer">
-            <a class="sidebar-link" href="../index.html">Cerrar sesión</a>
+            <a class="sidebar-link" href="../index.html" onclick="cerrarSesion(event)">Cerrar sesión</a>
           </div>
         </nav>
       </div>
@@ -65,33 +65,35 @@
         </div>
       </div>
 
-      <div class="empty-state mt-5">
+      <div class="empty-state mt-5" id="posts-empty" hidden>
         <h2>Todavía no tienes publicaciones</h2>
-        <p>Primero ponle nombre a tu blog. Después podrás escribir, guardar borradores y publicar cuando estés listo.</p>
-        <a class="btn btn-primary" href="blog.html">Crear mi blog</a>
+        <p id="empty-text">Primero ponle nombre a tu blog. Después podrás escribir, guardar borradores y publicar cuando estés listo.</p>
+        <a class="btn btn-primary" id="empty-link" href="blog.html">Crear mi blog</a>
       </div>
 
       <section id="posts-section" hidden>
         <div class="tabs-bar mb-3 border-bottom">
           <nav class="nav nav-underline" aria-label="Filtrar por estado">
-            <a class="nav-link active" aria-current="page" href="publicaciones.html">Todas<small data-field="countAll">0</small></a>
-            <a class="nav-link" href="publicaciones.html?estado=publicado">Publicadas<small data-field="countPublished">0</small></a>
-            <a class="nav-link" href="publicaciones.html?estado=borrador">Borradores<small data-field="countDraft">0</small></a>
-            <a class="nav-link" href="publicaciones.html?estado=archivado">Archivadas<small data-field="countArchived">0</small></a>
+            <a class="nav-link" id="tab-todas" href="publicaciones.html">Todas<small id="count-all">0</small></a>
+            <a class="nav-link" id="tab-publicado" href="publicaciones.html?estado=publicado">Publicadas<small id="count-published">0</small></a>
+            <a class="nav-link" id="tab-borrador" href="publicaciones.html?estado=borrador">Borradores<small id="count-draft">0</small></a>
+            <a class="nav-link" id="tab-archivado" href="publicaciones.html?estado=archivado">Archivadas<small id="count-archived">0</small></a>
           </nav>
         </div>
 
-        <form class="d-flex flex-wrap justify-content-between gap-2 mb-3" role="search">
+        <form class="d-flex flex-wrap justify-content-between gap-2 mb-3" role="search" oninput="mostrarPublicaciones()" onsubmit="event.preventDefault()">
           <div class="search-field position-relative flex-grow-1" style="max-width: 340px">
             <i class="bi bi-search"></i>
-            <input class="form-control form-control-sm" name="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título">
+            <input class="form-control form-control-sm" id="search" name="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título">
           </div>
-          <select class="form-select form-select-sm w-auto" name="orden" aria-label="Ordenar">
+          <select class="form-select form-select-sm w-auto" id="order" name="orden" aria-label="Ordenar">
             <option value="recientes">Más recientes</option>
             <option value="antiguas">Más antiguas</option>
             <option value="gustadas">Más gustadas</option>
           </select>
         </form>
+
+        <p class="small mb-2" id="form-message" role="alert"></p>
 
         <div class="table-card">
           <div class="table-responsive">
@@ -109,39 +111,16 @@
             </table>
           </div>
           <div class="table-footer d-flex flex-wrap justify-content-between gap-2 px-3 py-3 border-top text-muted small">
-            <span>Mostrando <span data-field="shown">0</span> de <span data-field="total">0</span></span>
-            <span>Archivar no borra: puedes restaurar desde Archivadas.</span>
+            <span>Mostrando <span id="shown">0</span> de <span id="total">0</span></span>
           </div>
         </div>
       </section>
-
-      <template id="post-row-template">
-        <tr>
-          <td>
-            <div class="post-cell d-flex align-items-center gap-3">
-              <img class="cover" data-field="coverUrl" src="" alt="">
-              <div><b data-field="title">Título de la publicación</b><small data-field="categoryAndTags">Categoría, #etiqueta</small></div>
-            </div>
-          </td>
-          <td><span class="status draft" data-field="status">Borrador</span></td>
-          <td><span data-field="date">Fecha</span><small data-field="edited"></small></td>
-          <td class="text-end" data-field="likes">0</td>
-          <td class="text-end text-nowrap">
-            <a class="btn btn-outline-secondary btn-sm" data-field="editLink" href="editor.html?slug=">Editar</a>
-            <div class="dropdown d-inline-block">
-              <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">Más</button>
-              <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" data-field="viewLink" href="../articulo.html?slug=">Ver publicación</a></li>
-                <li><button class="dropdown-item" type="button">Publicar</button></li>
-                <li><button class="dropdown-item text-danger" type="button">Archivar</button></li>
-              </ul>
-            </div>
-          </td>
-        </tr>
-      </template>
     </main>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="../js/mis-publicaciones.js"></script>
 </body>
 </html>

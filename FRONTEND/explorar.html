@@ -40,19 +40,19 @@
         </div>
         <div id="session-actions" hidden>
           <div class="d-flex align-items-center gap-3">
-            <a class="btn btn-primary btn-write btn-sm d-inline-flex gap-2" href="panel/editor.html"><i class="bi bi-pencil"></i>Escribir</a>
+            <a class="btn btn-primary btn-write btn-sm d-inline-flex gap-2" id="write-link" href="panel/editor.html"><i class="bi bi-pencil"></i>Escribir</a>
             <div class="dropdown">
               <button class="account-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mi cuenta">
-                <span class="avatar" data-field="userInitials">AA</span>
+                <span class="avatar" id="user-avatar"></span>
                 <i class="bi bi-chevron-down"></i>
               </button>
               <ul class="dropdown-menu dropdown-menu-end">
-                <li class="dropdown-header-user border-bottom mb-1"><b data-field="userName">Nombre del usuario</b><br><small class="text-muted">@<span data-field="username">usuario</span></small></li>
-                <li><a class="dropdown-item" href="panel/index.html">Mi panel</a></li>
-                <li><a class="dropdown-item" href="panel/publicaciones.html">Mis publicaciones</a></li>
-                <li><a class="dropdown-item" href="panel/perfil.html">Perfil</a></li>
+                <li class="dropdown-header-user border-bottom mb-1"><b id="user-name"></b><br><small class="text-muted">@<span id="user-username"></span></small></li>
+                <li><a class="dropdown-item" id="panel-link" href="panel/index.html">Mi panel</a></li>
+                <li><a class="dropdown-item" id="my-posts-link" href="panel/publicaciones.html">Mis publicaciones</a></li>
+                <li><a class="dropdown-item" id="profile-link" href="panel/perfil.html">Perfil</a></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="index.html">Cerrar sesión</a></li>
+                <li><a class="dropdown-item" href="index.html" onclick="cerrarSesion(event)">Cerrar sesión</a></li>
               </ul>
             </div>
           </div>
@@ -70,7 +70,7 @@
     </section>
 
     <!-- Si no hay publicaciones, se manda un aviso -->
-    <section class="empty-state">
+    <section class="empty-state" id="explore-empty" hidden>
       <h2>Todavía no hay artículos publicados</h2>
       <p>¡Sé el primero en publicar! Crea tu blog, escribe tu primer artículo y aparecerá aquí para que otros lo lean.</p>
       <div class="d-flex flex-wrap gap-3">
@@ -81,26 +81,20 @@
 
     <section id="explore-results" hidden>
       <div class="mb-4" style="max-width: 520px">
-        <form class="search-field position-relative" action="explorar.html" role="search">
+        <form class="search-field position-relative" onsubmit="buscar(event)" role="search">
           <i class="bi bi-search"></i>
-          <input class="form-control" name="q" type="search" placeholder="Busca por título, autor o etiqueta" aria-label="Buscar">
+          <input class="form-control" id="search" name="q" type="search" placeholder="Busca por título, autor o etiqueta" aria-label="Buscar">
         </form>
       </div>
 
-      <form class="filter-bar" action="explorar.html">
-        <select class="form-select" name="categoria" aria-label="Categoría">
+      <form class="filter-bar" onchange="obtenerPublicaciones(1)" onsubmit="buscar(event)">
+        <select class="form-select" id="category" name="categoria" aria-label="Categoría">
           <option value="">Cualquier categoría</option>
-          <option value="viajes">Viajes</option>
-          <option value="tecnologia">Tecnología</option>
-          <option value="gastronomia">Gastronomía</option>
-          <option value="ciencia">Ciencia</option>
-          <option value="literatura">Literatura</option>
-          <option value="experiencias-personales">Experiencias personales</option>
         </select>
-        <select class="form-select" name="etiqueta" aria-label="Etiqueta">
+        <select class="form-select" id="tag" name="etiqueta" aria-label="Etiqueta">
           <option value="">Cualquier etiqueta</option>
         </select>
-        <select class="form-select" name="fecha" aria-label="Fecha">
+        <select class="form-select" id="date" name="fecha" aria-label="Fecha">
           <option value="">Cualquier fecha</option>
           <option value="7">Últimos 7 días</option>
           <option value="30">Último mes</option>
@@ -117,34 +111,13 @@
         </div>
       </form>
 
-      <p class="results-count"><span data-field="total">0</span> resultados</p>
+      <p class="results-count"><span id="total">0 resultados</span></p>
       <div class="row g-4" id="explore-list"></div>
 
       <nav class="mt-5" aria-label="Páginas de resultados">
         <ul class="pagination justify-content-center" id="explore-pagination"></ul>
       </nav>
     </section>
-
-    <template id="post-card-template">
-      <div class="col-md-6 col-lg-4">
-        <article class="feature-card feature-card-sm reveal">
-          <img class="cover" data-field="coverUrl" src="" alt="">
-          <span class="feature-card-badge" data-field="badge">Reciente</span>
-          <div class="feature-card-body">
-            <span class="feature-card-category" data-field="category">Categoría</span>
-            <h3><a class="stretched-link text-reset text-decoration-none" data-field="link" href="articulo.html?slug=">Título de la publicación</a></h3>
-            <p data-field="excerpt">Resumen de la publicación.</p>
-            <div class="feature-card-footer d-flex flex-wrap align-items-center gap-3">
-              <div class="feature-card-author d-flex align-items-center gap-2 me-auto">
-                <span class="avatar" data-field="authorInitials">AA</span>
-                <span><b data-field="authorName">Nombre del autor</b><small data-field="publishedAt">Fecha</small></span>
-              </div>
-              <span class="like-count"><i class="bi bi-heart"></i><span data-field="likes">0</span></span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </template>
   </main>
 
   <footer class="site-footer">
@@ -155,5 +128,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/explorar.js"></script>
 </body>
 </html>

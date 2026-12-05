@@ -36,7 +36,7 @@
 
   <main class="auth-page">
     <div class="auth-form d-flex justify-content-center align-items-center">
-      <form class="needs-validation" id="register-form" novalidate>
+      <form class="needs-validation" id="register-form" onsubmit="registrarUsuario(event)" novalidate>
         <h1>Te damos la bienvenidad a MJL</h1>
         <p class="lead-text">Únete para compartir y descubrir ideas.</p>
 
@@ -61,7 +61,7 @@
         <div class="row g-3">
           <div class="col-sm-6">
             <label class="form-label" for="password">Contraseña</label>
-            <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" pattern="(?=.*\d).{6,}" required>
+            <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" minlength="6" required>
             <div class="invalid-feedback">Ingresa una combinación de al menos seis números, letras y signos de puntuación.</div>
           </div>
           <div class="col-sm-6">
@@ -72,6 +72,7 @@
         </div>
         <p class="form-text mt-2 mb-3">Ingresa una combinación de al menos seis números, letras y signos de puntuación.</p>
 
+        <p class="text-danger small mb-2" id="form-message" role="alert"></p>
         <button class="btn btn-primary w-100" type="submit">Crear cuenta</button>
         <p class="auth-switch">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
       </form>
@@ -126,6 +127,10 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/session.js"></script>
   <script src="js/forms.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/registro.js"></script>
 </body>
 </html>

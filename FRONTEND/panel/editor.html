@@ -26,8 +26,8 @@
         <nav class="sidebar-body" aria-label="Panel del autor">
           <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
           <div class="sidebar-user">
-            <span class="avatar" style="background-color: #c47f5e">LR</span>
-            <div><b>Lucía Ramos</b><small>Sin blog todavía</small></div>
+            <span class="avatar" style="background-color: #c47f5e" id="user-avatar"></span>
+            <div><b id="user-name"></b><small id="sidebar-blog">Sin blog todavía</small></div>
           </div>
           <a class="sidebar-link" href="../explorar.html">Explorar</a>
 
@@ -35,17 +35,17 @@
           <a class="sidebar-link" href="index.html">Resumen</a>
 
           <div class="sidebar-title">Contenido</div>
-          <p class="sidebar-note">Se activan cuando crees tu blog.</p>
-          <a class="sidebar-link disabled" href="publicaciones.html" aria-disabled="true" tabindex="-1">Publicaciones</a>
-          <a class="sidebar-link disabled" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios<span class="sidebar-count"><span data-field="newComments">0</span><span class="visually-hidden"> nuevos</span></span></a>
-          <a class="sidebar-link active" href="editor.html" aria-current="page">Nueva publicación</a>
+          <p class="sidebar-note" id="sidebar-note">Se activan cuando crees tu blog.</p>
+          <a class="sidebar-link disabled" id="link-posts" href="publicaciones.html" aria-disabled="true" tabindex="-1">Publicaciones</a>
+          <a class="sidebar-link disabled" id="link-comments" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios<span class="sidebar-count"><span id="new-comments">0</span><span class="visually-hidden"> nuevos</span></span></a>
+          <a class="sidebar-link active" id="link-editor" href="editor.html" aria-current="page">Nueva publicación</a>
 
           <div class="sidebar-title">Cuenta</div>
           <a class="sidebar-link" href="perfil.html">Perfil</a>
           <a class="sidebar-link" href="blog.html">Mi blog</a>
 
           <div class="sidebar-footer">
-            <a class="sidebar-link" href="../index.html">Cerrar sesión</a>
+            <a class="sidebar-link" href="../index.html" onclick="cerrarSesion(event)">Cerrar sesión</a>
           </div>
         </nav>
       </div>
@@ -58,16 +58,16 @@
             <ol class="breadcrumb">
               <li class="breadcrumb-item"><a href="index.html">Panel</a></li>
               <li class="breadcrumb-item"><a href="publicaciones.html">Publicaciones</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Nueva</li>
+              <li class="breadcrumb-item active" aria-current="page" id="editor-step">Nueva</li>
             </ol>
           </nav>
-          <h1>Nueva publicación</h1>
-          <p>Sin guardar. Se mantendrá como un borrador hasta que decidas publicarla.</p>
+          <h1 id="editor-title">Nueva publicación</h1>
+          <p id="editor-intro">Sin guardar. Se mantendrá como un borrador hasta que decidas publicarla.</p>
         </div>
       </div>
 
       <div class="editor">
-        <form class="editor-form needs-validation" id="editor-form" action="publicaciones.html" novalidate>
+        <form class="editor-form needs-validation" id="editor-form" onsubmit="guardarPublicacion(event)" novalidate>
           <div class="row g-3 mb-3">
             <div class="col-md-8">
               <label class="form-label" for="title">Título</label>
@@ -77,13 +77,9 @@
             <div class="col-md-4">
               <label class="form-label" for="category">Categoría</label>
               <select class="form-select" id="category" name="categoryId" required data-check="check-category">
-                <option value="viajes">Viajes</option>
-                <option value="tecnologia">Tecnología</option>
-                <option value="gastronomia">Gastronomía</option>
-                <option value="ciencia">Ciencia</option>
-                <option value="literatura">Literatura</option>
-                <option value="experiencias-personales">Experiencias personales</option>
+                <option value="">Elige una</option>
               </select>
+              <div class="invalid-feedback">Elige una categoría para publicar.</div>
             </div>
           </div>
 
@@ -107,9 +103,9 @@
               <label class="cover-drop">
                 <i class="bi bi-image"></i>
                 <span><b>Elegir imagen</b><br><small>o arrástrala aquí</small></span>
-                <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp">
+                <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" data-photo="cover-preview">
               </label>
-              <div class="form-text">JPG o PNG.</div>
+              <div class="form-text">JPG, PNG o WebP, de 2 MB como máximo.</div>
             </div>
           </div>
 
@@ -119,21 +115,22 @@
           </div>
 
           <div class="editor-actions d-flex flex-wrap justify-content-end gap-2 mt-2 pt-3 border-top">
+            <span class="text-danger small me-auto align-self-center" id="form-message" role="alert"></span>
             <a class="btn btn-outline-secondary" href="publicaciones.html">Cancelar</a>
-            <button class="btn btn-outline-secondary" type="submit" name="status" value="draft" formnovalidate>Guardar borrador</button>
-            <button class="btn btn-primary" type="submit" name="status" value="published">Publicar</button>
+            <button class="btn btn-outline-secondary" id="draft-button" type="submit" name="status" value="draft" formnovalidate>Guardar borrador</button>
+            <button class="btn btn-primary" id="publish-button" type="submit" name="status" value="published">Publicar</button>
           </div>
         </form>
 
         <aside class="editor-side d-flex flex-column gap-3">
           <div class="editor-preview">
-            <div class="editor-preview-cover">
+            <div class="editor-preview-cover" id="cover-preview">
               <b>Tu portada aparecerá aquí</b>
             </div>
             <div class="editor-preview-body">
               <small>Así se verá en la pestaña de explorar</small>
               <h3 id="preview-title" data-empty="Sin título">Sin título</h3>
-              <p id="preview-excerpt" data-empty="El extracto aparece aquí.">Aquí aparecerá la mini descripción.</p>
+              <p id="preview-excerpt" data-empty="Aquí aparecerá la mini descripción.">Aquí aparecerá la mini descripción.</p>
             </div>
           </div>
 
@@ -151,6 +148,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/session.js"></script>
   <script src="../js/forms.js"></script>
+  <script src="../js/editor.js"></script>
 </body>
 </html>

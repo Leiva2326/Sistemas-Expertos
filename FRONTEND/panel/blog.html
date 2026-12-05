@@ -26,8 +26,8 @@
         <nav class="sidebar-body" aria-label="Panel del autor">
           <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
           <div class="sidebar-user">
-            <span class="avatar" style="background-color: #c47f5e">LR</span>
-            <div><b>Lucía Ramos</b><small>Sin blog todavía</small></div>
+            <span class="avatar" style="background-color: #c47f5e" id="user-avatar"></span>
+            <div><b id="user-name"></b><small id="sidebar-blog">Sin blog todavía</small></div>
           </div>
           <a class="sidebar-link" href="../explorar.html">Explorar</a>
 
@@ -35,17 +35,17 @@
           <a class="sidebar-link" href="index.html">Resumen</a>
 
           <div class="sidebar-title">Contenido</div>
-          <p class="sidebar-note">Se activan cuando crees tu blog.</p>
-          <a class="sidebar-link disabled" href="publicaciones.html" aria-disabled="true" tabindex="-1">Publicaciones</a>
-          <a class="sidebar-link disabled" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios<span class="sidebar-count"><span data-field="newComments">0</span><span class="visually-hidden"> nuevos</span></span></a>
-          <a class="sidebar-link disabled" href="editor.html" aria-disabled="true" tabindex="-1">Nueva publicación</a>
+          <p class="sidebar-note" id="sidebar-note">Se activan cuando crees tu blog.</p>
+          <a class="sidebar-link disabled" id="link-posts" href="publicaciones.html" aria-disabled="true" tabindex="-1">Publicaciones</a>
+          <a class="sidebar-link disabled" id="link-comments" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios<span class="sidebar-count"><span id="new-comments">0</span><span class="visually-hidden"> nuevos</span></span></a>
+          <a class="sidebar-link disabled" id="link-editor" href="editor.html" aria-disabled="true" tabindex="-1">Nueva publicación</a>
 
           <div class="sidebar-title">Cuenta</div>
           <a class="sidebar-link" href="perfil.html">Perfil</a>
           <a class="sidebar-link active" href="blog.html" aria-current="page">Mi blog</a>
 
           <div class="sidebar-footer">
-            <a class="sidebar-link" href="../index.html">Cerrar sesión</a>
+            <a class="sidebar-link" href="../index.html" onclick="cerrarSesion(event)">Cerrar sesión</a>
           </div>
         </nav>
       </div>
@@ -61,11 +61,12 @@
             </ol>
           </nav>
           <h1>Mi blog</h1>
-          <p>Todavía no tienes un blog, créalo para empezar a publicar</p>
+          <p id="blog-intro">Todavía no tienes un blog, créalo para empezar a publicar</p>
         </div>
+        <a class="btn btn-outline-secondary btn-sm" id="view-blog" href="../blog.html" hidden>Ver mi blog</a>
       </div>
 
-      <form class="settings-form needs-validation" id="blog-form" action="index.html" novalidate>
+      <form class="settings-form needs-validation" id="blog-form" onsubmit="guardarBlog(event)" novalidate>
         <section class="settings-section">
           <div>
             <h2>Identidad</h2>
@@ -88,41 +89,45 @@
         <section class="settings-section">
           <div>
             <h2>Dirección</h2>
-            <p>Este es el link directo para poder entrar a tu blog.</p>
+            <p>Este es el link directo para poder entrar a tu blog. Si cambias el nombre, también cambia.</p>
           </div>
           <div>
             <span class="form-label d-block">Dirección del blog</span>
-            <div class="slug-view d-flex justify-content-between align-items-center gap-3"><span>mjl.local/blog/<b id="blog-slug" data-empty="nombre-de-tu-blog">nombre-de-tu-blog</b></span><span class="slug-badge d-inline-flex align-items-center gap-1 flex-shrink-0"><i class="bi bi-lock"></i>Automático</span></div>
+            <div class="slug-view d-flex justify-content-between align-items-center gap-3"><span>/blog.html?slug=<b id="blog-slug" data-empty="nombre-de-tu-blog">nombre-de-tu-blog</b></span><span class="slug-badge d-inline-flex align-items-center gap-1 flex-shrink-0"><i class="bi bi-lock"></i>Automático</span></div>
           </div>
         </section>
 
         <section class="settings-section">
           <div>
             <h2>Portada</h2>
-            <p>JPG o PNG.</p>
+            <p>JPG o PNG, de 2 MB como máximo.</p>
           </div>
           <div>
-            <div class="cover-preview">
+            <div class="cover-preview" id="blog-cover-preview">
               <b>Tu portada aparecerá aquí</b>
               <small>Se muestra arriba de tu blog</small>
             </div>
             <label class="cover-drop">
               <i class="bi bi-image"></i>
               <span><b>Elegir portada</b><br><small>o arrástrala aquí</small></span>
-              <input id="blog-cover" name="cover" type="file" accept="image/jpeg,image/png">
+              <input id="blog-cover" name="cover" type="file" accept="image/jpeg,image/png" data-photo="blog-cover-preview">
             </label>
           </div>
         </section>
 
         <div class="settings-bar d-flex justify-content-end gap-2 px-4 py-3 border-top bg-body">
+          <span class="text-danger small me-auto align-self-center" id="form-message" role="alert"></span>
           <a class="btn btn-outline-secondary btn-sm" href="index.html">Cancelar</a>
-          <button class="btn btn-primary btn-sm" type="submit">Crear blog</button>
+          <button class="btn btn-primary btn-sm" id="blog-button" type="submit">Crear blog</button>
         </div>
       </form>
     </main>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/session.js"></script>
   <script src="../js/forms.js"></script>
+  <script src="../js/mi-blog.js"></script>
 </body>
 </html>
