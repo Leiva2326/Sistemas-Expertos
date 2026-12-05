@@ -62,6 +62,26 @@ const obtenerMisComentarios = async (req, res) => {
     }
 };
 
+const obtenerComentariosEscritos = async (req, res) => {
+
+    try {
+        const comentarios = await commentService.obtenerComentariosEscritos(req.session.usuario.id);
+
+        res.status(200).json({
+            success: true,
+            total: comentarios.length,
+            data: comentarios
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudieron obtener tus comentarios'
+        });
+    }
+};
+
 const crearComentario = async (req, res) => {
 
     try {
@@ -106,10 +126,34 @@ const cambiarEstado = async (req, res) => {
     }
 };
 
+const eliminarComentario = async (req, res) => {
+
+    try {
+        const total = await commentService.eliminarComentario(req.params.id);
+
+        res.status(200).json({
+            success: true,
+            message: total === 1
+                ? 'El comentario se ha eliminado correctamente'
+                : 'El comentario y sus respuestas se han eliminado correctamente',
+            total: total
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudo eliminar el comentario'
+        });
+    }
+};
+
 module.exports = {
     obtenerComentariosPorPublicacion,
     obtenerComentarios,
     obtenerMisComentarios,
+    obtenerComentariosEscritos,
     crearComentario,
-    cambiarEstado
+    cambiarEstado,
+    eliminarComentario
 };

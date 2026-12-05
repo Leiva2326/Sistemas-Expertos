@@ -87,6 +87,40 @@ const verificarModerador = async (req, res, next) => {
     }
 };
 
+// solo quien escribió el comentario puede eliminarlo
+const verificarAutorComentario = async (req, res, next) => {
+    try {
+        let comentario = null;
+
+        if (mongoose.isValidObjectId(req.params.id)) {
+            comentario = await commentService.obtenerComentarioPorId(req.params.id);
+        }
+
+        if (!comentario) {
+            return res.status(404).json({
+                success: false,
+                message: 'No se encontró el comentario'
+            });
+        }
+
+        if (String(comentario.authorId._id) !== String(req.session.usuario.id)) {
+            return res.status(403).json({
+                success: false,
+                message: 'Solo puedes eliminar tus propios comentarios'
+            });
+        }
+
+        next();
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: 'No se pudo obtener el comentario'
+        });
+    }
+};
+
 const validarEstado = (req, res, next) => {
     const datos = req.body || {};
 
@@ -103,5 +137,6 @@ const validarEstado = (req, res, next) => {
 module.exports = {
     validarComentario,
     verificarModerador,
+    verificarAutorComentario,
     validarEstado
 };

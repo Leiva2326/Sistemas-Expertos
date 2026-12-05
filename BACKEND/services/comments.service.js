@@ -1,5 +1,6 @@
 const Comment = require('../models/Comment');
 const Post = require('../models/Post');
+const Report = require('../models/Report');
 const reportService = require('./reports.service');
 
 // comentarios visibles
@@ -65,6 +66,15 @@ const obtenerMisComentarios = async (idUsuario) => {
     return comentarios;
 };
 
+// los que escribió el usuario, en cualquier publicación
+const obtenerComentariosEscritos = async (idUsuario) => {
+    const comentarios = await Comment.find({ authorId: idUsuario })
+        .populate('postId', 'title slug status')
+        .sort({ createdAt: -1 });
+
+    return comentarios;
+};
+
 const obtenerComentarioPorId = async (id) => {
     const comentario = await Comment.findOne({ _id: id })
         .populate('authorId', 'status')
@@ -94,12 +104,29 @@ const cambiarEstado = async (id, status) => {
     return comentarioActualizado;
 };
 
+// borra el comentario, sus respuestas y los reportes de todos ellos
+const eliminarComentario = async (id) => {
+    const respuestas = await Comment.find({ parentId: id });
+    const ids = [id];
+
+    for (let respuesta of respuestas) {
+        ids.push(respuesta._id);
+    }
+
+    await Report.deleteMany({ targetType: 'comment', targetId: { $in: ids } });
+    await Comment.deleteMany({ _id: { $in: ids } });
+
+    return ids.length;
+};
+
 module.exports = {
     obtenerComentariosPorPublicacion,
     contarComentarios,
     obtenerComentarios,
     obtenerMisComentarios,
+    obtenerComentariosEscritos,
     obtenerComentarioPorId,
     crearComentario,
-    cambiarEstado
+    cambiarEstado,
+    eliminarComentario
 };

@@ -12,8 +12,10 @@ router.get('/post/:id', postMiddleware.verificarPublicada, commentController.obt
 
 // requiere login
 router.get('/me', authMiddleware.verificarSesion, commentController.obtenerMisComentarios);
+router.get('/written', authMiddleware.verificarSesion, commentController.obtenerComentariosEscritos);
 router.post('/post/:id', authMiddleware.verificarSesion, postMiddleware.verificarPublicada, commentMiddleware.validarComentario, commentController.crearComentario);
 router.put('/:id/status', authMiddleware.verificarSesion, commentMiddleware.verificarModerador, commentMiddleware.validarEstado, commentController.cambiarEstado);
+router.delete('/:id', authMiddleware.verificarSesion, commentMiddleware.verificarAutorComentario, commentController.eliminarComentario);
 
 // admin
 router.get('/all', authMiddleware.verificarSesion, authMiddleware.verificarAdmin, commentController.obtenerComentarios);
