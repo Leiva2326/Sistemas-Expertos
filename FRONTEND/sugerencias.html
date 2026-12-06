@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sugerencias · MJL</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Utilizamos tipografía de google fonts - PLLUS JAKARTA SANS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+  <link href="assets/css/animations.css" rel="stylesheet">
+  <link href="assets/css/pages/sugerencias.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Navegación principal">
+      <a class="logo me-4" href="index.html"><img src="assets/img/logo.png" alt="MJL"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="explorar.html">Explorar</a></li>
+        </ul>
+        <div id="guest-actions">
+          <div class="d-flex align-items-center gap-4">
+            <a class="header-link" href="login.html">Iniciar sesión</a>
+            <a class="btn btn-primary btn-sm" href="registro.html">Crear mi blog</a>
+          </div>
+        </div>
+        <div id="session-actions" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <a class="btn btn-primary btn-write btn-sm d-inline-flex gap-2" id="write-link" href="panel/editor.html"><i class="bi bi-pencil"></i>Escribir</a>
+            <div class="dropdown">
+              <button class="account-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mi cuenta">
+                <span class="avatar" id="user-avatar"></span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li class="dropdown-header-user border-bottom mb-1"><b id="user-name"></b><br><small class="text-muted">@<span id="user-username"></span></small></li>
+                <li><a class="dropdown-item" id="panel-link" href="panel/index.html">Mi panel</a></li>
+                <li><a class="dropdown-item" id="my-posts-link" href="panel/publicaciones.html">Mis publicaciones</a></li>
+                <li><a class="dropdown-item" id="profile-link" href="panel/perfil.html">Perfil</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="index.html" onclick="cerrarSesion(event)">Cerrar sesión</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1 container">
+    <section class="page-header">
+      <h1>Sugerencias</h1>
+      <p>Publicaciones y blogs de MJL que podrían interesarte</p>
+    </section>
+
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-8">
+        <div class="section-label">
+          <span>Publicaciones</span>
+          <nav class="nav nav-underline" aria-label="Ordenar publicaciones">
+            <a class="nav-link" id="tab-recientes" href="sugerencias.html">Recientes</a>
+            <a class="nav-link" id="tab-populares" href="sugerencias.html?orden=populares">Populares</a>
+            <a class="nav-link" id="tab-temas" href="sugerencias.html?orden=temas" hidden>En tus temas</a>
+          </nav>
+        </div>
+
+        <div class="feed" id="feed-list"></div>
+        <p class="feed-end" id="feed-end" hidden></p>
+        <div class="text-center mt-4">
+          <button class="btn btn-outline-secondary btn-sm" id="more-button" type="button" onclick="mostrarMas()" hidden>Ver más publicaciones</button>
+        </div>
+      </div>
+
+      <aside class="col-lg-4">
+        <section class="side-block">
+          <div class="section-label"><span>Blogs sugeridos</span><a href="index.html#autores">Ver todos</a></div>
+          <div id="suggested-blogs"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 footer-top">
+        <div class="col-lg-5">
+          <img class="footer-logo" src="assets/img/logo.png" alt="MJL">
+          <p>Una plataforma de blogs para escribir, publicar y conversar con otros lectores.</p>
+        </div>
+        <div class="col-6 col-lg-3 offset-lg-1">
+          <h3>Descubre</h3>
+          <ul class="list-unstyled">
+            <li><a href="explorar.html">Explorar publicaciones</a></li>
+            <li><a href="index.html#temas">Temas</a></li>
+            <li><a href="index.html#autores">Autores</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Participa</h3>
+          <ul class="list-unstyled">
+            <li><a href="registro.html">Crear mi blog</a></li>
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="panel/editor.html">Escribir una publicación</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-3">
+        <span>MJL</span>
+        <span>Elaborado por: Marian, Jade y Luis</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/sugerencias.js"></script>
+</body>
+</html>

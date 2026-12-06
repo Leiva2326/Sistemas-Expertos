@@ -3,6 +3,8 @@ async function obtenerInicio() {
     const URL_POSTS = '/api/posts?limite=100'
     const URL_BLOGS = '/api/blogs'
 
+    mostrarCargando()
+
     try {
         const responsePosts = await fetch(URL_POSTS, {
             method: 'GET'
@@ -13,6 +15,7 @@ async function obtenerInicio() {
 
         const posts = await responsePosts.json()
         const blogs = await responseBlogs.json()
+        ocultarCargando()
 
         if (posts.success === true && blogs.success === true) {
             mostrarRecientes(posts.data)
@@ -21,6 +24,7 @@ async function obtenerInicio() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -64,6 +68,7 @@ function mostrarRecientes(publicaciones) {
                           <span class="like-count"><i class="bi bi-heart"></i><span>${publicacion.likes}</span></span>
                         </div>
                         <h3>${limpiar(publicacion.title)}</h3>
+                        <p class="post-card-excerpt">${limpiar(publicacion.excerpt)}</p>
                         <div class="post-card-meta d-flex align-items-center gap-2 mt-auto pt-2 text-muted small">${crearAvatar(publicacion.authorId, 'avatar-sm')}<span>${limpiar(publicacion.authorId.name)}, ${formatearFecha(publicacion.publishedAt)}</span></div>
                       </div>
                     </a>`

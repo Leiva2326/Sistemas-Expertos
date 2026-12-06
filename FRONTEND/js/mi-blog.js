@@ -11,12 +11,15 @@ async function obtenerMiBlog() {
         return
     }
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         if (data.success === true) {
             mostrarBlog(data.data)
@@ -24,6 +27,7 @@ async function obtenerMiBlog() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }

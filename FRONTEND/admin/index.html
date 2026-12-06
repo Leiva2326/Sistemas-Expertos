@@ -16,7 +16,7 @@
 <body>
 
   <div class="dashboard-topbar">
-    <a class="logo" href="index.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+    <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
     <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu">Menú</button>
   </div>
 
@@ -24,7 +24,7 @@
     <aside class="sidebar">
       <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar-menu" aria-label="Menú de administración">
         <nav class="sidebar-body" aria-label="Panel de administración">
-          <a class="logo" href="index.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+          <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
           <div class="sidebar-user">
             <span class="avatar" id="user-avatar"></span>
             <div><b id="user-name"></b><small>Administración</small></div>
@@ -68,10 +68,10 @@
       </div>
 
       <div class="metrics">
-        <a href="usuarios.html"><small>Usuarios</small><b data-field="countUsers">0</b><span data-field="newUsersText">0 nuevos esta semana</span></a>
-        <a href="blogs.html"><small>Blogs</small><b data-field="countBlogs">0</b><span data-field="inactiveBlogsText">0 desactivados</span></a>
-        <a href="publicaciones.html"><small>Publicaciones</small><b data-field="countPosts">0</b><span data-field="hiddenPostsText">0 ocultas</span></a>
-        <a href="reportes.html"><small>Reportes</small><b data-field="countReports">0</b><span>Pendientes de revisión</span></a>
+        <a href="usuarios.html"><small>Usuarios</small><b id="count-users">0</b><span id="new-users-text">0 nuevos esta semana</span></a>
+        <a href="blogs.html"><small>Blogs</small><b id="count-blogs">0</b><span id="inactive-blogs-text">0 desactivados</span></a>
+        <a href="publicaciones.html"><small>Publicaciones</small><b id="count-posts">0</b><span id="hidden-posts-text">0 ocultas</span></a>
+        <a id="metric-reports" href="reportes.html"><small>Reportes</small><b id="count-reports">0</b><span>Pendientes de revisión</span></a>
       </div>
 
       <section class="summary-section" aria-labelledby="reports-title">
@@ -95,15 +95,6 @@
             </tbody>
           </table>
         </div>
-        <template id="report-item-template">
-          <tr>
-            <td><b data-field="targetTitle">Contenido reportado</b></td>
-            <td data-field="targetType">Publicación</td>
-            <td data-field="reason">Motivo</td>
-            <td class="text-nowrap" data-field="createdAt">Fecha</td>
-            <td class="text-end"><a class="summary-link" data-field="reviewLink" href="reportes.html">Revisar</a></td>
-          </tr>
-        </template>
       </section>
 
       <div class="row gx-xl-5">
@@ -117,23 +108,15 @@
               <table class="table summary-table">
                 <thead>
                   <tr>
-                    <th scope="col">Nombre</th>
                     <th scope="col">Usuario</th>
                     <th scope="col" class="text-end">Registro</th>
                   </tr>
                 </thead>
                 <tbody id="user-list">
-                  <tr><td class="text-muted" colspan="3">Aún no hay usuarios registrados</td></tr>
+                  <tr><td class="text-muted" colspan="2">Aún no hay usuarios registrados</td></tr>
                 </tbody>
               </table>
             </div>
-            <template id="user-item-template">
-              <tr>
-                <td><a data-field="profileLink" href="../autor.html?usuario="><b data-field="name">Nombre del usuario</b></a></td>
-                <td>@<span data-field="username">usuario</span></td>
-                <td class="text-end text-nowrap" data-field="createdAt">Fecha</td>
-              </tr>
-            </template>
           </section>
         </div>
 
@@ -157,13 +140,6 @@
                 </tbody>
               </table>
             </div>
-            <template id="post-item-template">
-              <tr>
-                <td><a data-field="viewLink" href="../articulo.html?slug="><b data-field="title">Título de la publicación</b></a></td>
-                <td data-field="authorName">Nombre del autor</td>
-                <td class="text-end text-nowrap" data-field="publishedAt">Fecha</td>
-              </tr>
-            </template>
           </section>
         </div>
       </div>
@@ -173,5 +149,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/utils.js"></script>
   <script src="../js/session.js"></script>
+  <script src="../js/resumen-admin.js"></script>
 </body>
 </html>

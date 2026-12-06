@@ -2,6 +2,12 @@
   padding-block: clamp(28px, 4vw, 56px);
 }
 
+/* quien ya inició sesión no necesita la presentación del sitio */
+.logged-in .hero,
+.logged-in .section-about {
+  display: none;
+}
+
 .hero-title {
   margin: 0;
   font-size: clamp(2.5rem, 5.6vw, 4.9rem);
@@ -105,26 +111,59 @@
     height: 380px;
   }
 }
+/* el menú superior es fijo, así el título de la sección no queda debajo */
+#temas,
+#autores {
+  scroll-margin-top: 64px;
+}
+
+.section-link {
+  color: var(--color-accent-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.section-link:hover {
+  text-decoration: underline;
+}
+
+/* la destacada ocupa dos columnas y las demás llenan el resto */
 .recent-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
 }
 
 .recent-grid > .feature-card {
-  grid-row: span 2;
+  grid-column: span 2;
+}
+
+.recent-grid .post-card {
+  transition: transform .3s, box-shadow .3s;
+}
+
+.recent-grid .post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px var(--color-border), 0 10px 24px rgba(43, 33, 28, .08);
+}
+
+.post-card-excerpt {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: .9rem;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 @media (max-width: 991.98px) {
   .recent-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: none;
   }
 
   .recent-grid > .feature-card {
     grid-column: 1 / -1;
-    grid-row: auto;
   }
 }
 
@@ -135,7 +174,7 @@
 }
 
 .section-topics {
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-dark);
   color: #f3ece6;
 }
 
@@ -254,36 +293,36 @@
   background-color: var(--color-surface-alt);
 }
 
-.section-community {
-  background-color: #4a3a31;
+.section-about {
+  background-color: var(--color-primary);
   color: #e6dcd3;
 }
 
-.section-community .section-title {
+.section-about .section-title {
   margin-bottom: 1rem;
   color: var(--color-surface);
 }
 
-.community-item {
+.about-item {
   padding: 1.1rem 0;
   border-top: 1px solid rgba(245, 237, 228, .2);
   transition: padding .3s;
 }
 
-.community-item:first-child {
+.about-item:first-child {
   padding-top: 0;
   border-top: 0;
 }
 
-.community-item:hover {
+.about-item:hover {
   padding-left: 6px;
 }
 
-.community-item b {
+.about-item b {
   color: var(--color-surface);
   font-size: 1.05rem;
 }
 
-.community-item p {
+.about-item p {
   margin: .25rem 0 0;
 }

@@ -26,7 +26,7 @@
         <nav class="sidebar-body" aria-label="Panel del autor">
           <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
           <div class="sidebar-user">
-            <span class="avatar" style="background-color: #c47f5e" id="user-avatar"></span>
+            <span class="avatar" id="user-avatar"></span>
             <div><b id="user-name"></b><small id="sidebar-blog">Sin blog todavía</small></div>
           </div>
           <a class="sidebar-link" href="../explorar.html">Explorar</a>
@@ -37,7 +37,7 @@
           <div class="sidebar-title">Contenido</div>
           <p class="sidebar-note" id="sidebar-note">Se activan cuando crees tu blog.</p>
           <a class="sidebar-link disabled" id="link-posts" href="publicaciones.html" aria-disabled="true" tabindex="-1">Publicaciones</a>
-          <a class="sidebar-link active" id="link-comments" href="comentarios.html" aria-current="page">Comentarios<span class="sidebar-count"><span id="new-comments">0</span><span class="visually-hidden"> nuevos</span></span></a>
+          <a class="sidebar-link active" href="comentarios.html" aria-current="page">Comentarios<span class="sidebar-count"><span id="new-comments">0</span><span class="visually-hidden"> nuevos</span></span></a>
           <a class="sidebar-link disabled" id="link-editor" href="editor.html" aria-disabled="true" tabindex="-1">Nueva publicación</a>
 
           <div class="sidebar-title">Cuenta</div>
@@ -61,25 +61,29 @@
             </ol>
           </nav>
           <h1>Comentarios</h1>
-          <p>Los comentarios de tus publicaciones</p>
+          <p>Los comentarios de tus publicaciones y los que tú escribes</p>
         </div>
       </div>
 
       <div class="tabs-bar mb-3 border-bottom">
         <nav class="nav nav-underline" aria-label="Filtrar comentarios">
-          <a class="nav-link active" aria-current="page" href="comentarios.html">Todos<small data-field="countAll">0</small></a>
-          <a class="nav-link" href="comentarios.html?estado=visible">Visibles<small data-field="countVisible">0</small></a>
-          <a class="nav-link" href="comentarios.html?estado=oculto">Ocultos<small data-field="countHidden">0</small></a>
+          <a class="nav-link" id="tab-todos" href="comentarios.html">Todos<small id="count-all">0</small></a>
+          <a class="nav-link" id="tab-visible" href="comentarios.html?estado=visible">Visibles<small id="count-visible">0</small></a>
+          <a class="nav-link" id="tab-oculto" href="comentarios.html?estado=oculto">Ocultos<small id="count-hidden">0</small></a>
+          <a class="nav-link" id="tab-escritos" href="comentarios.html?estado=escritos">Escritos por mí<small id="count-written">0</small></a>
         </nav>
       </div>
 
-      <div class="empty-state mt-4">
-        <h2>Todavía no tienes comentarios</h2>
-        <p>Cuando los lectores comenten tus publicaciones, los verás aquí para responderlos.</p>
-        <a class="btn btn-primary" href="blog.html">Crear mi blog</a>
+      <p class="small mb-2" id="form-message" role="alert"></p>
+
+      <div class="empty-state mt-4" id="comments-empty" hidden>
+        <h2 id="empty-title">Todavía no tienes comentarios</h2>
+        <p id="empty-text"></p>
+        <a class="btn btn-primary" id="empty-link" href="blog.html">Crear mi blog</a>
       </div>
 
-      <div class="table-card" id="comments-table" hidden>
+      <section id="comments-section" hidden>
+      <div class="table-card">
         <div class="table-responsive">
           <table class="table table-hover">
             <thead>
@@ -95,30 +99,31 @@
           </table>
         </div>
       </div>
-
-      <template id="comment-row-template">
-        <tr>
-          <td>
-            <div class="d-flex align-items-start gap-2">
-              <span class="avatar avatar-sm" data-field="authorInitials">AA</span>
-              <div><b data-field="authorName">Nombre del lector</b><br><span data-field="body">Texto del comentario.</span></div>
-            </div>
-          </td>
-          <td data-field="postTitle">Título de la publicación</td>
-          <td class="text-nowrap" data-field="createdAt">Fecha</td>
-          <td><span class="status published" data-field="status">Visible</span></td>
-          <td class="text-end text-nowrap">
-            <a class="btn btn-outline-secondary btn-sm" data-field="replyLink" href="../articulo.html?slug=#comentarios">Responder</a>
-            <button class="btn btn-outline-secondary btn-sm" type="button">Ocultar</button>
-          </td>
-        </tr>
-      </template>
+      </section>
     </main>
+  </div>
+
+  <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="confirm-title">Confirmar acción</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="confirm-text"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-primary" id="confirm-button" type="button" onclick="aceptarConfirmacion()">Confirmar</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/utils.js"></script>
   <script src="../js/session.js"></script>
-  <script src="../js/forms.js"></script>
+  <script src="../js/mis-comentarios.js"></script>
 </body>
 </html>

@@ -1,24 +1,21 @@
 /*Tipografía y colores utilizados*/
 :root {
-  --color-bg: #e9dfd4;
-  --color-surface: #f5ede4;
-  --color-surface-alt: #dccdbd;
-  --color-border: #cfbdab;
+  --color-bg: #f4efea;
+  --color-surface: #fcfbf9;
+  --color-surface-alt: #ebe3da;
+  --color-border: #dfd5c9;
 
   --color-text: #2b211c;
   --color-muted: #5f5147;
 
-  --color-primary: #1F3047;
-  --color-primary-hover: #16243a;
-  --color-accent: #41658A;
-  --color-accent-dark: #1F3047;
-  --color-dark: #2b211c;
+  --color-primary: #3b2e26;
+  --color-primary-hover: #2b211c;
+  --color-accent: #41658a;
+  --color-accent-dark: #162436;
+  --color-dark: #3b2e26;
 
   --color-success: #4d6b3f;
-  --color-warning: #7a5a12;
-  --color-archived: #5a4d44;
   --color-danger: #a2412e;
-  --color-danger-bg: #f5ddd3;
   --color-like: #c0392b;
 
   --radius-sm: 8px;
@@ -36,13 +33,13 @@
 :root {
   --bs-body-font-family: var(--font-family);
   --bs-body-bg: var(--color-bg);
-  --bs-body-bg-rgb: 233, 223, 212;
+  --bs-body-bg-rgb: 244, 239, 234;
   --bs-body-color: var(--color-text);
   --bs-secondary-color: var(--color-muted);
   --bs-border-color: var(--color-border);
   --bs-border-radius: var(--radius);
   --bs-link-color: var(--color-accent-dark);
-  --bs-link-color-rgb: 31, 48, 71;
+  --bs-link-color-rgb: 22, 36, 54;
   --bs-link-hover-color: var(--color-text);
   --bs-link-hover-color-rgb: 43, 33, 28;
   --bs-focus-ring-color: rgba(65, 101, 138, .25);
@@ -69,6 +66,7 @@ h1,
 h2,
 h3,
 h4 {
+  color: var(--color-primary);
   font-weight: 800;
   letter-spacing: -.03em;
 }
@@ -86,7 +84,6 @@ img {
   outline-offset: 2px;
 }
 
-.text-muted,
-.text-secondary {
+.text-muted {
   color: var(--color-muted) !important;
 }

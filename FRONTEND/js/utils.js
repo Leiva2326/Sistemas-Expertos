@@ -86,3 +86,73 @@ function obtenerParametro(nombre) {
 
     return parametros.get(nombre) || ''
 }
+
+
+// cuadro de confirmación: el botón lleva el mismo texto que el título
+let accionGlobal = null
+
+
+function confirmar(titulo, texto, accion) {
+    document.getElementById('confirm-title').textContent = titulo
+    document.getElementById('confirm-text').textContent = texto
+    document.getElementById('confirm-button').textContent = titulo
+    accionGlobal = accion
+
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('confirm-modal')).show()
+}
+
+
+function aceptarConfirmacion() {
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('confirm-modal')).hide()
+    accionGlobal()
+}
+
+
+// aviso de carga y de error de conexión, igual en todas las pantallas
+let cargasGlobal = 0
+
+
+function mostrarCargando() {
+    cargasGlobal++
+    mostrarAviso('Cargando…', false)
+}
+
+
+function ocultarCargando() {
+    const aviso = document.getElementById('page-status')
+
+    cargasGlobal--
+
+    if (aviso && cargasGlobal <= 0 && !aviso.classList.contains('error')) {
+        aviso.remove()
+    }
+}
+
+
+function mostrarErrorConexion() {
+    mostrarAviso('No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.', true)
+}
+
+
+function mostrarAviso(texto, error) {
+    let aviso = document.getElementById('page-status')
+
+    if (!aviso) {
+        aviso = document.createElement('div')
+        aviso.id = 'page-status'
+        document.body.appendChild(aviso)
+    }
+
+    // un error se queda a la vista hasta que se reintente
+    if (aviso.classList.contains('error')) {
+        return
+    }
+
+    aviso.className = error ? 'page-status error' : 'page-status'
+    aviso.setAttribute('role', error ? 'alert' : 'status')
+    aviso.innerHTML = `<span>${texto}</span>`
+
+    if (error) {
+        aviso.innerHTML += '<button class="btn btn-primary btn-sm" type="button" onclick="window.location.reload()">Reintentar</button>'
+    }
+}

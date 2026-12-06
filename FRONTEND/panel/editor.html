@@ -26,7 +26,7 @@
         <nav class="sidebar-body" aria-label="Panel del autor">
           <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
           <div class="sidebar-user">
-            <span class="avatar" style="background-color: #c47f5e" id="user-avatar"></span>
+            <span class="avatar" id="user-avatar"></span>
             <div><b id="user-name"></b><small id="sidebar-blog">Sin blog todavía</small></div>
           </div>
           <a class="sidebar-link" href="../explorar.html">Explorar</a>
@@ -37,7 +37,7 @@
           <div class="sidebar-title">Contenido</div>
           <p class="sidebar-note" id="sidebar-note">Se activan cuando crees tu blog.</p>
           <a class="sidebar-link disabled" id="link-posts" href="publicaciones.html" aria-disabled="true" tabindex="-1">Publicaciones</a>
-          <a class="sidebar-link disabled" id="link-comments" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios<span class="sidebar-count"><span id="new-comments">0</span><span class="visually-hidden"> nuevos</span></span></a>
+          <a class="sidebar-link" href="comentarios.html">Comentarios<span class="sidebar-count"><span id="new-comments">0</span><span class="visually-hidden"> nuevos</span></span></a>
           <a class="sidebar-link active" id="link-editor" href="editor.html" aria-current="page">Nueva publicación</a>
 
           <div class="sidebar-title">Cuenta</div>
@@ -67,62 +67,67 @@
       </div>
 
       <div class="editor">
-        <form class="editor-form needs-validation" id="editor-form" onsubmit="guardarPublicacion(event)" novalidate>
-          <div class="row g-3 mb-3">
+        <form class="panel-form needs-validation" id="editor-form" onsubmit="guardarPublicacion(event)" oninput="revisarRequisitos()" novalidate>
+          <div class="upload-card d-flex flex-wrap align-items-center gap-3 p-3">
+            <span class="upload-thumb" id="cover-thumb">Sin portada</span>
+            <div class="flex-grow-1">
+              <b class="d-block">Portada</b>
+              <span class="text-muted small">Aparece en Explorar y arriba de la publicación</span>
+            </div>
+            <div>
+              <input class="btn-check visually-hidden" id="cover" name="cover" type="file" accept="image/jpeg,image/png" data-photo="cover-thumb cover-preview">
+              <label class="btn btn-outline-secondary btn-sm" for="cover">Subir portada</label>
+            </div>
+          </div>
+          <div class="form-text mb-4">JPG o PNG, de 2 MB como máximo.</div>
+
+          <div class="row g-3 mb-4">
             <div class="col-md-8">
               <label class="form-label" for="title">Título</label>
-              <input class="form-control" id="title" name="title" type="text" maxlength="120" required data-preview="preview-title" data-check="check-title">
+              <input class="form-control" id="title" name="title" type="text" maxlength="120" required data-preview="preview-title">
               <div class="invalid-feedback">Escribe un título para publicar.</div>
             </div>
             <div class="col-md-4">
               <label class="form-label" for="category">Categoría</label>
-              <select class="form-select" id="category" name="categoryId" required data-check="check-category">
+              <select class="form-select" id="category" name="categoryId" required>
                 <option value="">Elige una</option>
               </select>
               <div class="invalid-feedback">Elige una categoría para publicar.</div>
             </div>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label" for="content">Contenido</label>
-            <textarea class="form-control" id="content" name="content" rows="10" minlength="50" required data-count="content-count" data-check="check-content"></textarea>
-            <div class="d-flex justify-content-between gap-2">
-              <div class="invalid-feedback">El contenido debe tener al menos 50 caracteres para poder ser publicado.</div>
-              <span class="form-text ms-auto"><span id="content-count">0</span> caracteres, mínimo 50 para publicar</span>
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-baseline">
+              <label class="form-label" for="content">Contenido</label>
+              <span class="form-text m-0"><span id="content-count">0</span> / 50 mínimo</span>
             </div>
+            <textarea class="form-control" id="content" name="content" rows="10" minlength="50" required data-count="content-count"></textarea>
+            <div class="invalid-feedback">El contenido debe tener al menos 50 caracteres para poder ser publicado.</div>
           </div>
 
-          <div class="row g-3 mb-3">
-            <div class="col-md-6">
-              <label class="form-label" for="tags">Etiquetas</label>
-              <input class="form-control" id="tags" name="tags" type="text" placeholder="playa, honduras">
-              <div class="form-text">Puedes separarlas por coma, sin repetirlas.</div>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="cover">Portada</label>
-              <label class="cover-drop">
-                <i class="bi bi-image"></i>
-                <span><b>Elegir imagen</b><br><small>o arrástrala aquí</small></span>
-                <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" data-photo="cover-preview">
-              </label>
-              <div class="form-text">JPG, PNG o WebP, de 2 MB como máximo.</div>
-            </div>
+          <div class="mb-4">
+            <label class="form-label" for="tags">Etiquetas</label>
+            <input class="form-control" id="tags" name="tags" type="text" placeholder="playa, honduras">
+            <div class="form-text">Puedes separarlas por coma, sin repetirlas.</div>
           </div>
 
-          <div class="mb-2">
-            <label class="form-label" for="excerpt">Mini descripción</label>
-            <textarea class="form-control" id="excerpt" name="excerpt" rows="2" maxlength="300" data-preview="preview-excerpt"></textarea>
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-baseline">
+              <label class="form-label" for="excerpt">Mini descripción</label>
+              <span class="form-text m-0"><span id="excerpt-count">0</span> / 300</span>
+            </div>
+            <textarea class="form-control" id="excerpt" name="excerpt" rows="2" maxlength="300" data-preview="preview-excerpt" data-count="excerpt-count"></textarea>
           </div>
 
-          <div class="editor-actions d-flex flex-wrap justify-content-end gap-2 mt-2 pt-3 border-top">
+          <div class="d-flex flex-wrap justify-content-end gap-2">
             <span class="text-danger small me-auto align-self-center" id="form-message" role="alert"></span>
-            <a class="btn btn-outline-secondary" href="publicaciones.html">Cancelar</a>
+            <a class="btn btn-outline-secondary" href="index.html">Cancelar</a>
             <button class="btn btn-outline-secondary" id="draft-button" type="submit" name="status" value="draft" formnovalidate>Guardar borrador</button>
-            <button class="btn btn-primary" id="publish-button" type="submit" name="status" value="published">Publicar</button>
+            <button class="btn btn-primary" id="publish-button" type="submit" name="status" value="published" disabled>Publicar</button>
           </div>
         </form>
 
-        <aside class="editor-side d-flex flex-column gap-3">
+        <aside class="editor-side">
           <div class="editor-preview">
             <div class="editor-preview-cover" id="cover-preview">
               <b>Tu portada aparecerá aquí</b>
@@ -132,15 +137,6 @@
               <h3 id="preview-title" data-empty="Sin título">Sin título</h3>
               <p id="preview-excerpt" data-empty="Aquí aparecerá la mini descripción.">Aquí aparecerá la mini descripción.</p>
             </div>
-          </div>
-
-          <div class="checklist">
-            <b>Antes de publicar</b>
-            <ul>
-              <li id="check-title"><i class="bi bi-check-circle"></i>Título</li>
-              <li id="check-content"><i class="bi bi-check-circle"></i>Contenido de 50 caracteres o más</li>
-              <li id="check-category" class="done"><i class="bi bi-check-circle"></i>Categoría</li>
-            </ul>
           </div>
         </aside>
       </div>

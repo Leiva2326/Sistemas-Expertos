@@ -1,5 +1,6 @@
 const idGlobal = obtenerParametro('id')
 let coverUrlGlobal = ''
+let bloqueadoGlobal = false
 
 
 async function cargarEditor() {
@@ -12,12 +13,15 @@ async function cargarEditor() {
         return
     }
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         // sin blog no se puede publicar
         if (data.success === false) {
@@ -29,10 +33,13 @@ async function cargarEditor() {
 
         if (idGlobal !== '') {
             obtenerPublicacion()
+        } else {
+            revisarRequisitos()
         }
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -43,12 +50,15 @@ async function obtenerCategorias() {
     const URL = '/api/categories'
     const contenedor = document.getElementById('category')
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         for (let categoria of data.data) {
             contenedor.innerHTML += `<option value="${categoria._id}">${limpiar(categoria.name)}</option>`
@@ -56,6 +66,7 @@ async function obtenerCategorias() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -65,22 +76,27 @@ async function obtenerPublicacion() {
 
     const URL = `/api/posts/me/${encodeURIComponent(idGlobal)}`
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         if (data.success === true) {
             mostrarPublicacion(data.data)
         } else {
             mostrarMensaje(data)
+            bloqueadoGlobal = true
             bloquearBotones(true)
         }
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -100,6 +116,7 @@ function mostrarPublicacion(publicacion) {
     if (publicacion.coverUrl) {
         coverUrlGlobal = publicacion.coverUrl
         mostrarPortada('cover-preview', publicacion.coverUrl)
+        mostrarPortada('cover-thumb', publicacion.coverUrl)
     }
 
     if (publicacion.status === 'published') {
@@ -111,18 +128,35 @@ function mostrarPublicacion(publicacion) {
         document.getElementById('draft-button').textContent = 'Pasar a borrador'
     } else if (publicacion.status === 'hidden') {
         intro.textContent = 'El administrador ocultó esta publicación, por eso no se puede editar.'
+        bloqueadoGlobal = true
         bloquearBotones(true)
     } else {
         intro.textContent = 'Es un borrador, solo tú puedes verlo.'
     }
 
     actualizarFormulario('editor-form')
+    revisarRequisitos()
+}
+
+
+// publicar solo se activa con título, categoría y 50 caracteres de contenido
+function revisarRequisitos() {
+    const title = document.getElementById('title').value.trim()
+    const categoryId = document.getElementById('category').value
+    const content = document.getElementById('content').value.trim()
+
+    document.getElementById('publish-button').disabled = bloqueadoGlobal || title === '' || categoryId === '' || content.length < 50
 }
 
 
 function bloquearBotones(bloquear) {
-    document.getElementById('draft-button').disabled = bloquear
-    document.getElementById('publish-button').disabled = bloquear
+    document.getElementById('draft-button').disabled = bloquear || bloqueadoGlobal
+
+    if (bloquear) {
+        document.getElementById('publish-button').disabled = true
+    } else {
+        revisarRequisitos()
+    }
 }
 
 

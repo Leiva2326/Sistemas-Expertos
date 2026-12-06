@@ -29,8 +29,6 @@
       <div class="collapse navbar-collapse" id="main-nav">
         <ul class="navbar-nav me-auto">
           <li class="nav-item"><a class="nav-link active" aria-current="page" href="explorar.html">Explorar</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#temas">Categorías</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#autores">Autores</a></li>
         </ul>
         <div id="guest-actions">
           <div class="d-flex align-items-center gap-4">
@@ -80,7 +78,7 @@
     </section>
 
     <section id="explore-results" hidden>
-      <div class="mb-4" style="max-width: 520px">
+      <div class="explore-search mb-4">
         <form class="search-field position-relative" onsubmit="buscar(event)" role="search">
           <i class="bi bi-search"></i>
           <input class="form-control" id="search" name="q" type="search" placeholder="Busca por título, autor o etiqueta" aria-label="Buscar">
@@ -121,9 +119,33 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container d-flex flex-wrap justify-content-between gap-3 py-4">
-      <span>MJL</span>
-      <span>Elaborado por: Marian, Jade y Luis</span>
+    <div class="container">
+      <div class="row g-4 footer-top">
+        <div class="col-lg-5">
+          <img class="footer-logo" src="assets/img/logo.png" alt="MJL">
+          <p>Una plataforma de blogs para escribir, publicar y conversar con otros lectores.</p>
+        </div>
+        <div class="col-6 col-lg-3 offset-lg-1">
+          <h3>Descubre</h3>
+          <ul class="list-unstyled">
+            <li><a href="explorar.html">Explorar publicaciones</a></li>
+            <li><a href="index.html#temas">Temas</a></li>
+            <li><a href="index.html#autores">Autores</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Participa</h3>
+          <ul class="list-unstyled">
+            <li><a href="registro.html">Crear mi blog</a></li>
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="panel/editor.html">Escribir una publicación</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-3">
+        <span>MJL</span>
+        <span>Elaborado por: Marian, Jade y Luis</span>
+      </div>
     </div>
   </footer>
 

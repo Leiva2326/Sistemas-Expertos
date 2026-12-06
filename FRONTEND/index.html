@@ -30,8 +30,8 @@
       <div class="collapse navbar-collapse" id="main-nav">
         <ul class="navbar-nav me-auto">
           <li class="nav-item"><a class="nav-link" href="explorar.html">Explorar</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#temas">Categorías</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#autores">Autores</a></li>
+          <li class="nav-item"><a class="nav-link" href="#temas">Temas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#autores">Autores</a></li>
         </ul>
         <div id="guest-actions">
           <div class="d-flex align-items-center gap-4">
@@ -120,10 +120,36 @@
       </div>
     </section>
 
+    <section class="section section-about">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-5 reveal">
+            <h2 class="section-title">¿Qué es MJL?</h2>
+            <p>Es un sitio donde distintas personas tienen su propio blog. Cada una escribe sobre lo que conoce o le apasiona, y los lectores pueden encontrar esos textos por tema, comentarlos y conocer el blog de quien los escribe.</p>
+          </div>
+          <div class="col-lg-7 reveal">
+            <div class="about-item">
+              <b>Un espacio con tu nombre</b>
+              <p>Tu blog tiene nombre, portada y dirección propios, y reúne todo lo que publicas.</p>
+            </div>
+            <div class="about-item">
+              <b>Sin prisa por publicar</b>
+              <p>Los borradores solo los ves tú. Cuando el texto esté listo lo publicas, y si después deja de convencerte, lo archivas sin perderlo.</p>
+            </div>
+            <div class="about-item">
+              <b>Más que leer</b>
+              <p>Cada artículo tiene su propia conversación: los lectores comentan, se responden entre sí y marcan lo que más les gustó.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Lo más reciente</h2>
+          <a class="section-link" href="explorar.html">Ver todo en Explorar</a>
         </div>
         <div class="empty-state reveal" id="recent-empty" hidden>
           <h3>Todavía no hay artículos publicados</h3>
@@ -187,7 +213,7 @@
       </div>
     </section>
 
-    <section class="section section-authors" id="autores">
+    <section class="section section-authors no-gap" id="autores">
       <div class="container">
         <div class="row g-4 g-lg-5">
           <div class="col-lg-4">
@@ -206,41 +232,36 @@
         </div>
       </div>
     </section>
-
-    <section class="section section-community no-gap">
-      <div class="container">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-5 reveal">
-            <h2 class="section-title">Una comunidad que lee y conversa</h2>
-            <p>Cada blog tiene su voz. Los lectores comentan, dan me gusta y descubren a quien escribe sobre lo mismo que ellos.</p>
-            <div class="d-flex flex-wrap gap-3 mt-4">
-              <a class="btn btn-light" href="explorar.html">Explorar publicaciones</a>
-              <a class="btn btn-outline-light" href="registro.html">Crear mi blog</a>
-            </div>
-          </div>
-          <div class="col-lg-7 reveal">
-            <div class="community-item">
-              <b>Comenta y responde</b>
-              <p>Deja tu opinión en cualquier artículo y responde a otros lectores.</p>
-            </div>
-            <div class="community-item">
-              <b>Dale me gusta a lo que te sirvió</b>
-              <p>Los artículos con más me gusta aparecen primero en Explorar.</p>
-            </div>
-            <div class="community-item">
-              <b>Descubre por tema</b>
-              <p>Encuentra blogs de viajes, tecnología, cocina y más, escritos por personas como tú.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container d-flex flex-wrap justify-content-between gap-3 py-4">
-      <span>MJL</span>
-      <span>Elaborado por: Marian, Jade y Luis</span>
+    <div class="container">
+      <div class="row g-4 footer-top">
+        <div class="col-lg-5">
+          <img class="footer-logo" src="assets/img/logo.png" alt="MJL">
+          <p>Una plataforma de blogs para escribir, publicar y conversar con otros lectores.</p>
+        </div>
+        <div class="col-6 col-lg-3 offset-lg-1">
+          <h3>Descubre</h3>
+          <ul class="list-unstyled">
+            <li><a href="explorar.html">Explorar publicaciones</a></li>
+            <li><a href="index.html#temas">Temas</a></li>
+            <li><a href="index.html#autores">Autores</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Participa</h3>
+          <ul class="list-unstyled">
+            <li><a href="registro.html">Crear mi blog</a></li>
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="panel/editor.html">Escribir una publicación</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-3">
+        <span>MJL</span>
+        <span>Elaborado por: Marian, Jade y Luis</span>
+      </div>
     </div>
   </footer>
 

@@ -3,12 +3,15 @@ async function obtenerCategorias() {
     const URL = '/api/categories'
     const contenedor = document.getElementById('category')
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         for (let categoria of data.data) {
             contenedor.innerHTML += `<option value="${categoria.slug}">${limpiar(categoria.name)}</option>`
@@ -18,6 +21,7 @@ async function obtenerCategorias() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -28,12 +32,15 @@ async function obtenerEtiquetas() {
     const URL = '/api/posts/tags'
     const contenedor = document.getElementById('tag')
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         for (let etiqueta of data.data) {
             contenedor.innerHTML += `<option value="${limpiar(etiqueta)}">#${limpiar(etiqueta)}</option>`
@@ -43,6 +50,7 @@ async function obtenerEtiquetas() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -72,12 +80,15 @@ async function obtenerPublicaciones(pagina) {
 
     const URL = `/api/posts?q=${encodeURIComponent(q)}&categoria=${categoria}&etiqueta=${encodeURIComponent(etiqueta)}&fecha=${fecha}&orden=${orden}&pagina=${pagina}`
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
         const publicaciones = data.data
 
         if (data.success === false) {
@@ -120,6 +131,7 @@ async function obtenerPublicaciones(pagina) {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }

@@ -26,7 +26,7 @@
         <nav class="sidebar-body" aria-label="Panel del autor">
           <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
           <div class="sidebar-user">
-            <span class="avatar" style="background-color: #c47f5e" id="user-avatar"></span>
+            <span class="avatar" id="user-avatar"></span>
             <div><b id="user-name"></b><small id="sidebar-blog">Sin blog todavía</small></div>
           </div>
           <a class="sidebar-link" href="../explorar.html">Explorar</a>
@@ -37,7 +37,7 @@
           <div class="sidebar-title">Contenido</div>
           <p class="sidebar-note" id="sidebar-note">Se activan cuando crees tu blog.</p>
           <a class="sidebar-link active" id="link-posts" href="publicaciones.html" aria-current="page">Publicaciones</a>
-          <a class="sidebar-link disabled" id="link-comments" href="comentarios.html" aria-disabled="true" tabindex="-1">Comentarios<span class="sidebar-count"><span id="new-comments">0</span><span class="visually-hidden"> nuevos</span></span></a>
+          <a class="sidebar-link" href="comentarios.html">Comentarios<span class="sidebar-count"><span id="new-comments">0</span><span class="visually-hidden"> nuevos</span></span></a>
           <a class="sidebar-link disabled" id="link-editor" href="editor.html" aria-disabled="true" tabindex="-1">Nueva publicación</a>
 
           <div class="sidebar-title">Cuenta</div>
@@ -82,7 +82,7 @@
         </div>
 
         <form class="d-flex flex-wrap justify-content-between gap-2 mb-3" role="search" oninput="mostrarPublicaciones()" onsubmit="event.preventDefault()">
-          <div class="search-field position-relative flex-grow-1" style="max-width: 340px">
+          <div class="search-field table-search position-relative flex-grow-1">
             <i class="bi bi-search"></i>
             <input class="form-control form-control-sm" id="search" name="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título">
           </div>
@@ -116,6 +116,24 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="confirm-title">Confirmar acción</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="confirm-text"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-primary" id="confirm-button" type="button" onclick="aceptarConfirmacion()">Confirmar</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

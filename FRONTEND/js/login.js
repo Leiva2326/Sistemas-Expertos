@@ -30,7 +30,7 @@ async function iniciarSesion(event) {
         const data = await response.json()
 
         if (data.success === true) {
-            entrar(data.data.role)
+            entrar()
         } else {
             mensaje.textContent = data.message
         }

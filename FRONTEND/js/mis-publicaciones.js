@@ -12,12 +12,15 @@ async function obtenerMisPublicaciones() {
         return
     }
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         if (data.success === false) {
             return
@@ -35,6 +38,7 @@ async function obtenerMisPublicaciones() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -44,12 +48,15 @@ async function mostrarVacio() {
 
     const URL = '/api/blogs/me'
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         if (data.success === true) {
             document.getElementById('empty-text').textContent = 'Escribe la primera. Puedes guardarla como borrador y publicarla cuando esté lista.'
@@ -61,6 +68,7 @@ async function mostrarVacio() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -170,7 +178,7 @@ function crearAcciones(publicacion) {
     }
 
     if (publicacion.status !== 'archived') {
-        opciones += `<li><button class="dropdown-item text-danger" type="button" onclick="cambiarEstado('${publicacion._id}', 'archived')">Archivar</button></li>`
+        opciones += `<li><button class="dropdown-item text-danger" type="button" onclick="pedirArchivar('${publicacion._id}')">Archivar</button></li>`
     }
 
     return `<a class="btn btn-outline-secondary btn-sm" href="editor.html?id=${publicacion._id}">Editar</a>
@@ -208,6 +216,14 @@ async function cambiarEstado(id, status) {
         mostrarMensaje({ success: false, message: 'No se pudo conectar con el servidor' })
     }
 
+}
+
+
+function pedirArchivar(id) {
+    const publicacion = publicacionesGlobal.find((publicacion) => publicacion._id === id)
+    const texto = `«${publicacion.title}» dejará de verse en tu blog y en Explorar. Podrás recuperarla desde la pestaña Archivadas.`
+
+    confirmar('Archivar publicación', texto, () => cambiarEstado(id, 'archived'))
 }
 
 obtenerMisPublicaciones()

@@ -5,12 +5,15 @@ async function obtenerBlog() {
 
     const URL = `/api/blogs/${encodeURIComponent(slugGlobal)}`
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
         const blog = data.data
 
         if (slugGlobal === '' || data.success === false) {
@@ -34,6 +37,7 @@ async function obtenerBlog() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -47,12 +51,15 @@ async function obtenerPublicaciones(orden) {
     document.getElementById('tab-recent').classList.toggle('active', orden === 'recientes')
     document.getElementById('tab-popular').classList.toggle('active', orden === 'populares')
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
         const publicaciones = data.data
 
         let likes = 0
@@ -96,6 +103,7 @@ async function obtenerPublicaciones(orden) {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }

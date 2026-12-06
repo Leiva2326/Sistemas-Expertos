@@ -5,12 +5,15 @@ async function obtenerAutor() {
 
     const URL = `/api/users/profile/${encodeURIComponent(usernameGlobal)}`
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
         const autor = data.data
 
         if (usernameGlobal === '' || data.success === false) {
@@ -40,6 +43,7 @@ async function obtenerAutor() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -50,12 +54,15 @@ async function obtenerPublicaciones() {
     const URL = `/api/posts?autor=${encodeURIComponent(usernameGlobal)}&limite=100`
     const contenedor = document.getElementById('author-post-list')
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         contenedor.innerHTML = ''
 
@@ -76,6 +83,7 @@ async function obtenerPublicaciones() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }

@@ -16,7 +16,7 @@
 <body>
 
   <div class="dashboard-topbar">
-    <a class="logo" href="index.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+    <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
     <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu">Menú</button>
   </div>
 
@@ -24,7 +24,7 @@
     <aside class="sidebar">
       <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar-menu" aria-label="Menú de administración">
         <nav class="sidebar-body" aria-label="Panel de administración">
-          <a class="logo" href="index.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+          <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
           <div class="sidebar-user">
             <span class="avatar" id="user-avatar"></span>
             <div><b id="user-name"></b><small>Administración</small></div>
@@ -70,30 +70,32 @@
 
       <div class="tabs-bar mb-3 border-bottom">
         <nav class="nav nav-underline" aria-label="Filtrar publicaciones">
-          <a class="nav-link active" aria-current="page" href="publicaciones.html">Todas<small data-field="countAll">0</small></a>
-          <a class="nav-link" href="publicaciones.html?estado=publicado">Publicadas<small data-field="countPublished">0</small></a>
-          <a class="nav-link" href="publicaciones.html?estado=reportado">Reportadas<small data-field="countReported">0</small></a>
-          <a class="nav-link" href="publicaciones.html?estado=oculto">Ocultas<small data-field="countHidden">0</small></a>
+          <a class="nav-link" id="tab-todas" href="publicaciones.html">Todas<small id="count-all">0</small></a>
+          <a class="nav-link" id="tab-publicado" href="publicaciones.html?estado=publicado">Publicadas<small id="count-published">0</small></a>
+          <a class="nav-link" id="tab-reportado" href="publicaciones.html?estado=reportado">Reportadas<small id="count-reported">0</small></a>
+          <a class="nav-link" id="tab-oculto" href="publicaciones.html?estado=oculto">Ocultas<small id="count-hidden">0</small></a>
         </nav>
       </div>
 
-      <div class="empty-state mt-4">
+      <div class="empty-state mt-4" id="posts-empty" hidden>
         <h2>Todavía no hay publicaciones</h2>
         <p>Aquí verás las publicaciones de todos los autores para revisarlas y ocultarlas si incumplen las normas.</p>
       </div>
 
       <section id="posts-section" hidden>
-        <form class="d-flex flex-wrap justify-content-between gap-2 mb-3" role="search">
-          <div class="search-field position-relative flex-grow-1" style="max-width: 340px">
+        <form class="d-flex flex-wrap justify-content-between gap-2 mb-3" role="search" oninput="mostrarPublicaciones()" onsubmit="event.preventDefault()">
+          <div class="search-field table-search position-relative flex-grow-1">
             <i class="bi bi-search"></i>
-            <input class="form-control form-control-sm" name="q" type="search" placeholder="Buscar por título o autor" aria-label="Buscar por título o autor">
+            <input class="form-control form-control-sm" id="search" name="q" type="search" placeholder="Buscar por título o autor" aria-label="Buscar por título o autor">
           </div>
-          <select class="form-select form-select-sm w-auto" name="orden" aria-label="Ordenar">
+          <select class="form-select form-select-sm w-auto" id="order" name="orden" aria-label="Ordenar">
           <option value="recientes">Más recientes</option>
           <option value="reportes">Más reportadas</option>
           <option value="antiguas">Más antiguas</option>
           </select>
         </form>
+
+        <p class="small mb-2" id="form-message" role="alert"></p>
 
         <div class="table-card">
           <div class="table-responsive">
@@ -112,29 +114,10 @@
             </table>
           </div>
           <div class="table-footer d-flex flex-wrap justify-content-between gap-2 px-3 py-3 border-top text-muted small">
-            <span>Mostrando <span data-field="shown">0</span> de <span data-field="total">0</span></span>
+            <span>Mostrando <span id="shown">0</span> de <span id="total">0</span></span>
           </div>
         </div>
       </section>
-
-      <template id="post-row-template">
-        <tr>
-          <td>
-            <div class="post-cell d-flex align-items-center gap-3">
-              <img class="cover" data-field="coverUrl" src="" alt="">
-              <div><b data-field="title">Título de la publicación</b><small data-field="blogAndCategory">Nombre del blog, Categoría</small></div>
-            </div>
-          </td>
-          <td data-field="authorName">Nombre del autor</td>
-          <td><span class="status published" data-field="status">Publicada</span></td>
-          <td class="text-nowrap" data-field="publishedAt">Fecha</td>
-          <td data-field="reportCount">0</td>
-          <td class="text-end text-nowrap">
-            <a class="btn btn-outline-secondary btn-sm" data-field="viewLink" href="../articulo.html?slug=">Ver</a>
-            <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#confirm-modal">Ocultar</button>
-          </td>
-        </tr>
-      </template>
     </main>
   </div>
 
@@ -146,11 +129,11 @@
           <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body">
-          <p class="mb-0" id="confirm-text">El contenido deja de ser público, pero no se borra. Puedes revertirlo cuando quieras.</p>
+          <p class="mb-0" id="confirm-text"></p>
         </div>
         <div class="modal-footer">
           <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
-          <button class="btn btn-primary" id="confirm-button" type="button">Confirmar</button>
+          <button class="btn btn-primary" id="confirm-button" type="button" onclick="aceptarConfirmacion()">Confirmar</button>
         </div>
       </div>
     </div>
@@ -159,5 +142,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/utils.js"></script>
   <script src="../js/session.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-publicaciones.js"></script>
 </body>
 </html>

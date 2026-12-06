@@ -8,12 +8,15 @@ async function obtenerPublicacion() {
     const slug = obtenerParametro('slug')
     const URL = `/api/posts/${encodeURIComponent(slug)}`
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         if (slug === '' || data.success === false) {
             document.getElementById('article-empty').hidden = false
@@ -30,6 +33,7 @@ async function obtenerPublicacion() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -93,12 +97,15 @@ async function obtenerMeGusta() {
 
     const URL = `/api/reactions/post/${publicacionGlobal._id}`
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         if (data.success === true) {
             document.getElementById('likes').textContent = data.data.likes
@@ -107,6 +114,7 @@ async function obtenerMeGusta() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -116,8 +124,10 @@ async function cambiarMeGusta() {
 
     const URL = `/api/reactions/post/${publicacionGlobal._id}`
 
+    // sin sesión se avisa en vez de mandar directo al login
     if (!usuarioGlobal) {
-        window.location.href = 'login.html'
+        document.getElementById('like-post').checked = false
+        confirmar('Iniciar sesión', 'Para dar me gusta necesitas iniciar sesión. Si todavía no tienes cuenta, puedes crearla desde ahí.', () => window.location.href = 'login.html')
         return
     }
 
@@ -140,12 +150,15 @@ async function obtenerComentarios() {
     const URL = `/api/comments/post/${publicacionGlobal._id}`
     const contenedor = document.getElementById('comment-list')
 
+    mostrarCargando()
+
     try {
         const response = await fetch(URL, {
             method: 'GET'
         })
 
         const data = await response.json()
+        ocultarCargando()
 
         if (data.success === false) {
             return
@@ -171,6 +184,7 @@ async function obtenerComentarios() {
 
     } catch (error) {
         console.error(error)
+        mostrarErrorConexion()
     }
 
 }
@@ -191,6 +205,11 @@ function crearFilaComentario(comentario, respuestas) {
 
     if (usuarioGlobal && usuarioGlobal._id !== autor._id) {
         botones += `<button type="button" data-bs-toggle="modal" data-bs-target="#report-modal" onclick="prepararReporte('comment', '${comentario._id}')">Reportar</button>`
+    }
+
+    if (usuarioGlobal && usuarioGlobal._id === autor._id) {
+        const respuestas = comentario.replies ? comentario.replies.length : 0
+        botones += `<button type="button" onclick="pedirEliminar('${comentario._id}', ${respuestas})">Eliminar</button>`
     }
 
     return `<div class="comment">
@@ -257,6 +276,45 @@ async function crearComentario(event) {
     } catch (error) {
         console.error(error)
         mensaje.textContent = 'No se pudo conectar con el servidor'
+    }
+
+}
+
+
+function pedirEliminar(id, respuestas) {
+    let texto = `El comentario y sus ${respuestas} respuestas se borrarán para siempre.`
+
+    if (respuestas === 0) {
+        texto = 'El comentario se borrará para siempre.'
+    } else if (respuestas === 1) {
+        texto = 'El comentario y su respuesta se borrarán para siempre.'
+    }
+
+    confirmar('Eliminar comentario', texto, () => eliminarComentario(id))
+}
+
+
+async function eliminarComentario(id) {
+
+    const URL = `/api/comments/${id}`
+
+    try {
+        const response = await fetch(URL, {
+            method: 'DELETE'
+        })
+
+        const data = await response.json()
+
+        if (data.success === true) {
+            cancelarRespuesta()
+            obtenerComentarios()
+        } else {
+            document.getElementById('comment-message').textContent = data.message
+        }
+
+    } catch (error) {
+        console.error(error)
+        document.getElementById('comment-message').textContent = 'No se pudo conectar con el servidor'
     }
 
 }
