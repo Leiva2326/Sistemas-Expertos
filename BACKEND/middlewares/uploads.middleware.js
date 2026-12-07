@@ -1,4 +1,3 @@
-const path = require('path');
 const multer = require('multer');
 
 // imágenes permitidas
@@ -8,14 +7,8 @@ const extensiones = {
     'image/webp': '.webp'
 };
 
-const storage = multer.diskStorage({
-    destination: path.join(__dirname, '../uploads'),
-    filename: (req, file, cb) => {
-        const codigo = Math.random().toString(36).slice(2, 8);
-
-        cb(null, `${Date.now()}-${codigo}${extensiones[file.mimetype]}`);
-    }
-});
+// la imagen se guarda en memoria para mandarla a Cloudinary
+const storage = multer.memoryStorage();
 
 const upload = multer({
     storage: storage,
