@@ -1,0 +1,125 @@
+.author-page {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  gap: 3.5rem;
+  padding-block: 3rem 4rem;
+}
+
+@media (max-width: 991.98px) {
+  .author-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+.author-profile {
+  position: sticky;
+  top: 96px;
+}
+
+@media (max-width: 991.98px) {
+  .author-profile {
+    position: static;
+  }
+}
+
+.author-profile .avatar {
+  width: 92px;
+  height: 92px;
+  font-size: 1.9rem;
+}
+
+.author-profile h1 {
+  margin: 1.1rem 0 0;
+  font-size: 2rem;
+}
+
+.author-username {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.author-bio {
+  margin: .75rem 0 0;
+}
+
+.author-blog {
+  margin: 1.25rem 0 .9rem;
+  padding: .6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.author-blog:hover {
+  border-color: var(--color-accent);
+}
+
+.author-blog .cover {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+}
+
+.author-blog small,
+.author-totals {
+  color: var(--color-muted);
+  font-size: .88rem;
+}
+
+.author-posts > h2 {
+  margin-bottom: .5rem;
+  font-size: 1.5rem;
+}
+
+.author-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.author-post h3 {
+  margin: .25rem 0 .4rem;
+  font-size: 1.35rem;
+  transition: color .2s;
+}
+
+.author-post:hover h3 {
+  color: var(--color-accent-dark);
+}
+
+.author-post p {
+  margin: 0 0 .3rem;
+  color: var(--color-muted);
+}
+
+.author-post small {
+  color: var(--color-muted);
+}
+
+.author-post-category {
+  color: var(--color-accent-dark);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.author-post .cover {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 575.98px) {
+  .author-post {
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 1rem;
+  }
+}

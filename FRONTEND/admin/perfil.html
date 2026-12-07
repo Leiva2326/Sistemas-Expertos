@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil · Administración · MJL</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+  <link href="../assets/css/layout.css" rel="stylesheet">
+  <link href="../assets/css/components.css" rel="stylesheet">
+  <link href="../assets/css/pages/panel.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-topbar">
+    <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu">Menú</button>
+  </div>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar-menu" aria-label="Menú de administración">
+        <nav class="sidebar-body" aria-label="Panel de administración">
+          <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+          <div class="sidebar-user">
+            <span class="avatar" id="user-avatar"></span>
+            <div><b id="user-name"></b><small>Administración</small></div>
+          </div>
+          <a class="sidebar-link" href="../explorar.html" target="_blank" rel="noopener"><span>Ver el sitio <span aria-hidden="true">↗</span></span></a>
+
+          <div class="sidebar-title">Panel</div>
+          <a class="sidebar-link" href="index.html">Resumen</a>
+
+          <div class="sidebar-title">Comunidad</div>
+          <a class="sidebar-link" href="usuarios.html">Usuarios</a>
+          <a class="sidebar-link" href="blogs.html">Blogs</a>
+
+          <div class="sidebar-title">Moderación</div>
+          <a class="sidebar-link" href="publicaciones.html">Publicaciones</a>
+          <a class="sidebar-link" href="comentarios.html">Comentarios<span class="sidebar-count"><span id="reported-comments">0</span><span class="visually-hidden"> reportados</span></span></a>
+          <a class="sidebar-link" href="reportes.html">Reportes<span class="sidebar-count"><span id="pending-reports">0</span><span class="visually-hidden"> pendientes</span></span></a>
+
+          <div class="sidebar-title">Configuración</div>
+          <a class="sidebar-link" href="categorias.html">Categorías</a>
+          <a class="sidebar-link active" href="perfil.html" aria-current="page">Perfil</a>
+
+          <div class="sidebar-footer">
+            <a class="sidebar-link" href="../index.html" onclick="cerrarSesion(event)">Cerrar sesión</a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <div>
+          <nav aria-label="Ruta">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Administración</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Perfil</li>
+            </ol>
+          </nav>
+          <h1>Perfil</h1>
+          <p>Tus datos como parte de la administración del sitio</p>
+        </div>
+      </div>
+
+      <form class="panel-form needs-validation" id="profile-form" onsubmit="guardarPerfil(event)" novalidate>
+        <div class="upload-card d-flex flex-wrap align-items-center gap-3 p-3">
+          <span class="avatar avatar-lg" id="preview-avatar"></span>
+          <div class="flex-grow-1">
+            <b class="d-block text-break" id="preview-username" data-empty="usuario"></b>
+            <span class="text-muted small text-break" id="preview-name" data-empty="Nombre"></span>
+          </div>
+          <div>
+            <input class="btn-check visually-hidden" id="profile-avatar" name="avatar" type="file" accept="image/jpeg,image/png" data-photo="preview-avatar">
+            <label class="btn btn-outline-secondary btn-sm" for="profile-avatar">Cambiar foto</label>
+          </div>
+        </div>
+        <div class="form-text mb-4">JPG o PNG, de 2 MB como máximo.</div>
+
+        <div class="mb-4">
+          <label class="form-label" for="profile-name">Nombre</label>
+          <input class="form-control" id="profile-name" name="name" type="text" minlength="3" maxlength="80" autocomplete="name" required data-preview="preview-name">
+          <div class="invalid-feedback">Escribe tu nombre, de 3 a 80 caracteres.</div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="profile-username">Nombre de usuario</label>
+          <input class="form-control" id="profile-username" name="username" type="text" pattern="[a-z0-9._]{3,30}" required data-preview="preview-username">
+          <div class="invalid-feedback">De 3 a 30 caracteres: minúsculas, números, punto o guion bajo.</div>
+        </div>
+
+        <div class="mb-4">
+          <div class="d-flex justify-content-between align-items-baseline">
+            <label class="form-label" for="profile-bio">Biografía</label>
+            <span class="form-text m-0"><span id="bio-count">0</span> / 160</span>
+          </div>
+          <textarea class="form-control" id="profile-bio" name="bio" rows="4" maxlength="160" data-count="bio-count"></textarea>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="profile-email">Correo</label>
+          <input class="form-control" id="profile-email" type="email" readonly>
+          <div class="form-text">El correo no se puede cambiar.</div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <span class="text-danger small me-auto align-self-center" id="form-message" role="alert"></span>
+          <a class="btn btn-outline-secondary" href="index.html">Cancelar</a>
+          <button class="btn btn-primary" id="profile-button" type="submit">Guardar cambios</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="../js/perfil.js"></script>
+  <script src="../js/forms.js"></script>
+</body>
+</html>

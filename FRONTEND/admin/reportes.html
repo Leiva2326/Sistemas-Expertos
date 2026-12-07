@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reportes · Administración · MJL</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+  <link href="../assets/css/layout.css" rel="stylesheet">
+  <link href="../assets/css/components.css" rel="stylesheet">
+  <link href="../assets/css/animations.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-topbar">
+    <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu">Menú</button>
+  </div>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar-menu" aria-label="Menú de administración">
+        <nav class="sidebar-body" aria-label="Panel de administración">
+          <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+          <div class="sidebar-user">
+            <span class="avatar" id="user-avatar"></span>
+            <div><b id="user-name"></b><small>Administración</small></div>
+          </div>
+          <a class="sidebar-link" href="../explorar.html" target="_blank" rel="noopener"><span>Ver el sitio <span aria-hidden="true">↗</span></span></a>
+
+          <div class="sidebar-title">Panel</div>
+          <a class="sidebar-link" href="index.html">Resumen</a>
+
+          <div class="sidebar-title">Comunidad</div>
+          <a class="sidebar-link" href="usuarios.html">Usuarios</a>
+          <a class="sidebar-link" href="blogs.html">Blogs</a>
+
+          <div class="sidebar-title">Moderación</div>
+          <a class="sidebar-link" href="publicaciones.html">Publicaciones</a>
+          <a class="sidebar-link" href="comentarios.html">Comentarios<span class="sidebar-count"><span id="reported-comments">0</span><span class="visually-hidden"> reportados</span></span></a>
+          <a class="sidebar-link active" href="reportes.html" aria-current="page">Reportes<span class="sidebar-count"><span id="pending-reports">0</span><span class="visually-hidden"> pendientes</span></span></a>
+
+          <div class="sidebar-title">Configuración</div>
+          <a class="sidebar-link" href="categorias.html">Categorías</a>
+          <a class="sidebar-link" href="perfil.html">Perfil</a>
+
+          <div class="sidebar-footer">
+            <a class="sidebar-link" href="../index.html" onclick="cerrarSesion(event)">Cerrar sesión</a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <div>
+          <nav aria-label="Ruta">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Administración</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Reportes</li>
+            </ol>
+          </nav>
+          <h1>Reportes</h1>
+          <p>Publicaciones y comentarios que los usuarios marcaron para revisión</p>
+        </div>
+      </div>
+
+      <div class="tabs-bar mb-3 border-bottom">
+        <nav class="nav nav-underline" aria-label="Filtrar reportes">
+          <a class="nav-link" id="tab-pendiente" href="reportes.html">Pendientes<small id="count-pending">0</small></a>
+          <a class="nav-link" id="tab-resuelto" href="reportes.html?estado=resuelto">Resueltos<small id="count-resolved">0</small></a>
+          <a class="nav-link" id="tab-descartado" href="reportes.html?estado=descartado">Descartados<small id="count-dismissed">0</small></a>
+        </nav>
+      </div>
+
+      <div class="empty-state mt-4" id="reports-empty" hidden>
+        <h2 id="reports-empty-title">No hay reportes pendientes</h2>
+        <p>Cuando alguien reporte una publicación o un comentario, aparecerá aquí con el motivo para que decidas qué hacer.</p>
+      </div>
+
+      <section id="reports-section" hidden>
+        <p class="small mb-2" id="form-message" role="alert"></p>
+
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th scope="col">Contenido</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Motivo</th>
+                  <th scope="col">Reportado por</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col" class="text-end">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="reports-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="confirm-title">Confirmar acción</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="confirm-text"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-primary" id="confirm-button" type="button" onclick="aceptarConfirmacion()">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-reportes.js"></script>
+</body>
+</html>

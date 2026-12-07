@@ -3,51 +3,271 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MJL - Publica tus ideas</title>
-  <!-- Bootstrap 5 -->
+  <title>MJL · Publica tus ideas</title>
+  <meta name="description" content="MJL es una plataforma para crear tu blog, escribir y publicar artículos.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Iconos de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <!-- Fuente -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-  <link href="styles.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+  <link href="assets/css/animations.css" rel="stylesheet">
+  <link href="assets/css/pages/index.css" rel="stylesheet">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-  <div class="container py-5">
-    <div class="landing-caja row align-items-center p-4 p-md-5">
-
-      <!-- Texto -->
-      <div class="col-md-6">
-        <h1 class="logo-grande">MJL</h1>
-        <p class="fs-5">Deja de guardar tus ideas.<br>PUBLÍCALAS.</p>
-        <p class="fs-5 mt-4">Donde tus ideas pasan de un blog de notas a ser vistas por todo el mundo.</p>
-        <div class="mt-5 ms-md-5">
-          <a href="login.html" class="btn-pastilla"><u>VAMOS</u></a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Navegación principal">
+      <a class="logo me-4" href="index.html"><img src="assets/img/logo.png" alt="MJL"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="explorar.html">Explorar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#temas">Temas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#autores">Autores</a></li>
+        </ul>
+        <div id="guest-actions">
+          <div class="d-flex align-items-center gap-4">
+            <a class="header-link" href="login.html">Iniciar sesión</a>
+            <a class="btn btn-primary btn-sm" href="registro.html">Crear mi blog</a>
+          </div>
+        </div>
+        <div id="session-actions" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <a class="btn btn-primary btn-write btn-sm d-inline-flex gap-2" id="write-link" href="panel/editor.html"><i class="bi bi-pencil"></i>Escribir</a>
+            <div class="dropdown">
+              <button class="account-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mi cuenta">
+                <span class="avatar" id="user-avatar"></span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li class="dropdown-header-user border-bottom mb-1"><b id="user-name"></b><br><small class="text-muted">@<span id="user-username"></span></small></li>
+                <li><a class="dropdown-item" id="panel-link" href="panel/index.html">Mi panel</a></li>
+                <li><a class="dropdown-item" id="my-posts-link" href="panel/publicaciones.html">Mis publicaciones</a></li>
+                <li><a class="dropdown-item" id="profile-link" href="panel/perfil.html">Perfil</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="index.html" onclick="cerrarSesion(event)">Cerrar sesión</a></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
+    </nav>
+  </header>
 
-      <!-- Ilustracion (si tienes la imagen del mockup, cambia este div por:
-           <img src="img/ilustracion.png" class="img-fluid" alt="Ideas al mundo"> ) -->
-      <div class="col-md-6 mt-4 mt-md-0">
-        <div class="ilustracion">
-          <i class="bi bi-journal-text"></i>
-          <i class="bi bi-lightbulb-fill foco-1"></i>
-          <i class="bi bi-lightbulb-fill foco-2"></i>
-          <i class="bi bi-lightbulb-fill foco-3"></i>
-          <i class="bi bi-lightbulb-fill foco-4"></i>
-          <br>
-          <i class="bi bi-globe-americas"></i>
-          <br>
-          <i class="bi bi-chat-heart-fill foco-2"></i>
-          <i class="bi bi-people-fill foco-4"></i>
-          <i class="bi bi-hand-thumbs-up-fill foco-1"></i>
+  <main class="flex-grow-1">
+
+    <section class="container hero">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6">
+          <h1 class="hero-title">
+            <span>Deja de</span>
+            <span>guardar tus</span>
+            <span>ideas.</span>
+            <span>Publícalas.</span>
+          </h1>
+          <p class="hero-text">Crea tus propios blogs y comparte tus pensamientos con la comunidad.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="registro.html">Crear mi blog</a>
+            <a class="btn btn-link" href="explorar.html">Explorar artículos</a>
+          </div>
+          <form class="search-field position-relative hero-search" action="explorar.html" role="search">
+            <i class="bi bi-search"></i>
+            <input class="form-control" name="q" type="search" placeholder="Busca por título, autor, categoría o etiqueta" aria-label="Buscar publicaciones">
+          </form>
+        </div>
+        <div class="col-lg-6">
+          <div class="post-wall" aria-hidden="true">
+          <div class="post-wall-column">
+            <div class="wall-card"><img class="h-160" src="assets/img/ejemplos/lo-que-nadie-te-dice-de-viajar-solo.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-210" src="assets/img/ejemplos/sopa-de-caracol-en-casa.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-140" src="assets/img/ejemplos/tela-en-temporada-baja.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-185" src="assets/img/ejemplos/por-que-el-pan-sube.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-150" src="assets/img/ejemplos/lo-que-nadie-te-dice-de-viajar-solo.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-200" src="assets/img/ejemplos/sopa-de-caracol-en-casa.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-160" src="assets/img/ejemplos/tela-en-temporada-baja.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-210" src="assets/img/ejemplos/por-que-el-pan-sube.jpg" alt="" loading="lazy"></div>
+          </div>
+          <div class="post-wall-column">
+            <div class="wall-card"><img class="h-140" src="assets/img/ejemplos/tres-dias-en-copan-sin-prisa.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-185" src="assets/img/ejemplos/mi-ruta-de-cafes-en-santa-rosa.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-150" src="assets/img/ejemplos/gracias-lempira-frio-y-cafe.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-200" src="assets/img/ejemplos/que-es-un-indice-compuesto.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-160" src="assets/img/ejemplos/tres-dias-en-copan-sin-prisa.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-210" src="assets/img/ejemplos/mi-ruta-de-cafes-en-santa-rosa.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-140" src="assets/img/ejemplos/gracias-lempira-frio-y-cafe.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-185" src="assets/img/ejemplos/que-es-un-indice-compuesto.jpg" alt="" loading="lazy"></div>
+          </div>
+          <div class="post-wall-column">
+            <div class="wall-card"><img class="h-150" src="assets/img/ejemplos/baleadas-perfectas-la-masa-lo-es-todo.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-200" src="assets/img/ejemplos/subir-la-tigra-en-un-dia.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-160" src="assets/img/ejemplos/lo-que-aprendi-migrando-a-express-5.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-210" src="assets/img/ejemplos/cinco-libros-para-diciembre.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-140" src="assets/img/ejemplos/baleadas-perfectas-la-masa-lo-es-todo.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-185" src="assets/img/ejemplos/subir-la-tigra-en-un-dia.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-150" src="assets/img/ejemplos/lo-que-aprendi-migrando-a-express-5.jpg" alt="" loading="lazy"></div>
+            <div class="wall-card"><img class="h-200" src="assets/img/ejemplos/cinco-libros-para-diciembre.jpg" alt="" loading="lazy"></div>
+          </div>
+          </div>
         </div>
       </div>
+    </section>
 
+    <section class="section section-about">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-5 reveal">
+            <h2 class="section-title">¿Qué es MJL?</h2>
+            <p>Es un sitio donde distintas personas tienen su propio blog. Cada una escribe sobre lo que conoce o le apasiona, y los lectores pueden encontrar esos textos por tema, comentarlos y conocer el blog de quien los escribe.</p>
+          </div>
+          <div class="col-lg-7 reveal">
+            <div class="about-item">
+              <b>Un espacio con tu nombre</b>
+              <p>Tu blog tiene nombre, portada y dirección propios, y reúne todo lo que publicas.</p>
+            </div>
+            <div class="about-item">
+              <b>Sin prisa por publicar</b>
+              <p>Los borradores solo los ves tú. Cuando el texto esté listo lo publicas, y si después deja de convencerte, lo archivas sin perderlo.</p>
+            </div>
+            <div class="about-item">
+              <b>Más que leer</b>
+              <p>Cada artículo tiene su propia conversación: los lectores comentan, se responden entre sí y marcan lo que más les gustó.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Lo más reciente</h2>
+          <a class="section-link" href="explorar.html">Ver todo en Explorar</a>
+        </div>
+        <div class="empty-state reveal" id="recent-empty" hidden>
+          <h3>Todavía no hay artículos publicados</h3>
+          <p>¡Sé el primero en publicar! Crea tu blog, escribe tu primer artículo y aparecerá aquí para que otros lo lean.</p>
+          <a class="btn btn-primary" href="registro.html">Crear mi blog</a>
+        </div>
+
+        <div class="recent-grid" id="recent-list" hidden></div>
+      </div>
+    </section>
+
+    <section class="section section-topics" id="temas">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Explora por tema</h2>
+        </div>
+        <div class="topics">
+          <a class="topic" href="explorar.html?categoria=viajes">
+            <img class="cover" src="assets/img/ejemplos/cat-viajes.jpg" alt="" loading="lazy">
+            <span class="topic-label">
+              <span class="topic-name">Viajes</span>
+              <span class="topic-text">Rutas, presupuestos y lugares.</span>
+            </span>
+          </a>
+          <a class="topic" href="explorar.html?categoria=tecnologia">
+            <img class="cover" src="assets/img/ejemplos/cat-tecnologia.jpg" alt="" loading="lazy">
+            <span class="topic-label">
+              <span class="topic-name">Tecnología</span>
+              <span class="topic-text">Código, bases de datos y herramientas.</span>
+            </span>
+          </a>
+          <a class="topic" href="explorar.html?categoria=gastronomia">
+            <img class="cover" src="assets/img/ejemplos/cat-cocina.jpg" alt="" loading="lazy">
+            <span class="topic-label">
+              <span class="topic-name">Gastronomía</span>
+              <span class="topic-text">Recetas de casa y de mercado.</span>
+            </span>
+          </a>
+          <a class="topic" href="explorar.html?categoria=ciencia">
+            <img class="cover" src="assets/img/ejemplos/cat-ciencia.jpg" alt="" loading="lazy">
+            <span class="topic-label">
+              <span class="topic-name">Ciencia</span>
+              <span class="topic-text">Explicada sin fórmulas de más.</span>
+            </span>
+          </a>
+          <a class="topic" href="explorar.html?categoria=literatura">
+            <img class="cover" src="assets/img/ejemplos/cat-arte.jpg" alt="" loading="lazy">
+            <span class="topic-label">
+              <span class="topic-name">Literatura</span>
+              <span class="topic-text">Libros, lecturas y escritura.</span>
+            </span>
+          </a>
+          <a class="topic" href="explorar.html?categoria=experiencias-personales">
+            <img class="cover" src="assets/img/ejemplos/cat-personal.jpg" alt="" loading="lazy">
+            <span class="topic-label">
+              <span class="topic-name">Experiencias personales</span>
+              <span class="topic-text">Lo que pasa cuando nadie mira.</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-authors no-gap" id="autores">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4">
+            <h2 class="section-title">Autores que debes descubrir</h2>
+            <p class="section-subtitle">Los blogs favoritos de la comunidad</p>
+          </div>
+          <div class="col-lg-8">
+            <div class="empty-state reveal" id="authors-empty" hidden>
+              <h3>Todavía no hay blogs</h3>
+              <p>Cuando alguien cree su blog, aparecerá en esta sección. El tuyo puede ser el primero.</p>
+              <a class="btn btn-primary" href="registro.html">Crear mi blog</a>
+            </div>
+
+            <div class="author-list reveal" id="author-list" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 footer-top">
+        <div class="col-lg-5">
+          <img class="footer-logo" src="assets/img/logo.png" alt="MJL">
+          <p>Una plataforma de blogs para escribir, publicar y conversar con otros lectores.</p>
+        </div>
+        <div class="col-6 col-lg-3 offset-lg-1">
+          <h3>Descubre</h3>
+          <ul class="list-unstyled">
+            <li><a href="explorar.html">Explorar publicaciones</a></li>
+            <li><a href="index.html#temas">Temas</a></li>
+            <li><a href="index.html#autores">Autores</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Participa</h3>
+          <ul class="list-unstyled">
+            <li><a href="registro.html">Crear mi blog</a></li>
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="panel/editor.html">Escribir una publicación</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-3">
+        <span>MJL</span>
+        <span>Elaborado por: Marian, Jade y Luis</span>
+      </div>
     </div>
-  </div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/inicio.js"></script>
 </body>
 </html>

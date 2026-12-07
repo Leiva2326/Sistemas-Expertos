@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autor · MJL</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/layout.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+  <link href="assets/css/animations.css" rel="stylesheet">
+  <link href="assets/css/pages/autor.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Navegación principal">
+      <a class="logo me-4" href="index.html"><img src="assets/img/logo.png" alt="MJL"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="explorar.html">Explorar</a></li>
+        </ul>
+        <div id="guest-actions">
+          <div class="d-flex align-items-center gap-4">
+            <a class="header-link" href="login.html">Iniciar sesión</a>
+            <a class="btn btn-primary btn-sm" href="registro.html">Crear mi blog</a>
+          </div>
+        </div>
+        <div id="session-actions" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <a class="btn btn-primary btn-write btn-sm d-inline-flex gap-2" id="write-link" href="panel/editor.html"><i class="bi bi-pencil"></i>Escribir</a>
+            <div class="dropdown">
+              <button class="account-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mi cuenta">
+                <span class="avatar" id="user-avatar"></span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li class="dropdown-header-user border-bottom mb-1"><b id="user-name"></b><br><small class="text-muted">@<span id="user-username"></span></small></li>
+                <li><a class="dropdown-item" id="panel-link" href="panel/index.html">Mi panel</a></li>
+                <li><a class="dropdown-item" id="my-posts-link" href="panel/publicaciones.html">Mis publicaciones</a></li>
+                <li><a class="dropdown-item" id="profile-link" href="panel/perfil.html">Perfil</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="index.html" onclick="cerrarSesion(event)">Cerrar sesión</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1 container">
+      <section class="empty-state my-5" id="author-empty" hidden>
+        <h2>No encontramos este perfil</h2>
+        <p>Puede que el enlace esté mal escrito o que la cuenta ya no exista.</p>
+        <a class="btn btn-primary" href="explorar.html">Ir a Explorar</a>
+      </section>
+
+    <div class="author-page" id="author-view" hidden>
+      <aside class="author-profile">
+        <div id="author-avatar"></div>
+        <h1 id="author-name">Nombre del autor</h1>
+        <p class="author-username">@<span id="author-username">usuario</span></p>
+        <p class="author-bio" id="author-bio">Todavía no escribe su biografía.</p>
+        <a class="author-blog d-flex align-items-center gap-3" id="author-blog" href="blog.html">
+          <img class="cover" id="author-blog-cover" src="" alt="">
+          <div><small>Su blog</small><br><b id="author-blog-name">Nombre del blog</b></div>
+        </a>
+        <p class="author-totals"><span id="author-post-count">0</span> publicaciones y <span id="author-likes">0</span> me gusta en total.</p>
+      </aside>
+
+      <section class="author-posts">
+        <h2>Publicaciones</h2>
+        <div id="author-post-list"></div>
+        <p class="empty-text mt-3 mb-0 text-muted small" id="author-no-posts">Aún no tiene publicaciones.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 footer-top">
+        <div class="col-lg-5">
+          <img class="footer-logo" src="assets/img/logo.png" alt="MJL">
+          <p>Una plataforma de blogs para escribir, publicar y conversar con otros lectores.</p>
+        </div>
+        <div class="col-6 col-lg-3 offset-lg-1">
+          <h3>Descubre</h3>
+          <ul class="list-unstyled">
+            <li><a href="explorar.html">Explorar publicaciones</a></li>
+            <li><a href="index.html#temas">Temas</a></li>
+            <li><a href="index.html#autores">Autores</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3>Participa</h3>
+          <ul class="list-unstyled">
+            <li><a href="registro.html">Crear mi blog</a></li>
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="panel/editor.html">Escribir una publicación</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-3">
+        <span>MJL</span>
+        <span>Elaborado por: Marian, Jade y Luis</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/autor.js"></script>
+</body>
+</html>

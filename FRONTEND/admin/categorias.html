@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorías · Administración · MJL</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+  <link href="../assets/css/layout.css" rel="stylesheet">
+  <link href="../assets/css/components.css" rel="stylesheet">
+  <link href="../assets/css/animations.css" rel="stylesheet">
+  <link href="../assets/css/pages/panel.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard-topbar">
+    <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu">Menú</button>
+  </div>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar-menu" aria-label="Menú de administración">
+        <nav class="sidebar-body" aria-label="Panel de administración">
+          <a class="logo" href="../explorar.html"><img src="../assets/img/logo.png" alt="MJL"></a>
+          <div class="sidebar-user">
+            <span class="avatar" id="user-avatar"></span>
+            <div><b id="user-name"></b><small>Administración</small></div>
+          </div>
+          <a class="sidebar-link" href="../explorar.html" target="_blank" rel="noopener"><span>Ver el sitio <span aria-hidden="true">↗</span></span></a>
+
+          <div class="sidebar-title">Panel</div>
+          <a class="sidebar-link" href="index.html">Resumen</a>
+
+          <div class="sidebar-title">Comunidad</div>
+          <a class="sidebar-link" href="usuarios.html">Usuarios</a>
+          <a class="sidebar-link" href="blogs.html">Blogs</a>
+
+          <div class="sidebar-title">Moderación</div>
+          <a class="sidebar-link" href="publicaciones.html">Publicaciones</a>
+          <a class="sidebar-link" href="comentarios.html">Comentarios<span class="sidebar-count"><span id="reported-comments">0</span><span class="visually-hidden"> reportados</span></span></a>
+          <a class="sidebar-link" href="reportes.html">Reportes<span class="sidebar-count"><span id="pending-reports">0</span><span class="visually-hidden"> pendientes</span></span></a>
+
+          <div class="sidebar-title">Configuración</div>
+          <a class="sidebar-link active" href="categorias.html" aria-current="page">Categorías</a>
+          <a class="sidebar-link" href="perfil.html">Perfil</a>
+
+          <div class="sidebar-footer">
+            <a class="sidebar-link" href="../index.html" onclick="cerrarSesion(event)">Cerrar sesión</a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <div>
+          <nav aria-label="Ruta">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Administración</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Categorías</li>
+            </ol>
+          </nav>
+          <h1>Categorías</h1>
+          <p>Los temas que los autores eligen para sus publicaciones</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <section class="panel-box">
+            <h2 id="category-form-title">Nueva categoría</h2>
+            <form class="needs-validation p-3" id="category-form" onsubmit="guardarCategoria(event)" onreset="limpiarFormulario()" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="category-name">Nombre</label>
+                <input class="form-control" id="category-name" name="name" type="text" maxlength="40" required>
+                <div class="invalid-feedback">Escribe el nombre de la categoría.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="category-description">Descripción</label>
+                <textarea class="form-control" id="category-description" name="description" rows="3" maxlength="120" data-count="category-count"></textarea>
+                <div class="form-text"><span id="category-count">0</span> de 120</div>
+              </div>
+              <p class="text-danger small" id="form-message" role="alert"></p>
+              <div class="d-flex justify-content-end gap-2">
+                <button class="btn btn-outline-secondary" type="reset">Cancelar</button>
+                <button class="btn btn-primary" type="submit">Guardar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="empty-state" id="categories-empty" hidden>
+            <h2>Todavía no hay categorías</h2>
+            <p>Crea la primera con el formulario.</p>
+          </div>
+
+          <section id="categories-section" hidden>
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Publicaciones</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col" class="text-end">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="categories-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+          </section>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="confirm-title">Confirmar acción</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="confirm-text"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-primary" id="confirm-button" type="button" onclick="aceptarConfirmacion()">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-categorias.js"></script>
+  <script src="../js/forms.js"></script>
+</body>
+</html>
