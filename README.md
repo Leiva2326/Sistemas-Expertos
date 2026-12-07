@@ -1,4 +1,6 @@
 # MJL – Plataforma de Blogs Multiusuario
+URL de la plataforma desplegada: https://mjl.onrender.com/index.html 
+En dado caso de que no se muestre, esperar unos segundos a que cargue debido a la recarga de RENDER.
 
 
 MJL es un CMS de blogs multiusuario: cada autor crea su propio blog, publica artículos (borradores, publicados, archivados), recibe comentarios y reacciones, y un administrador modera usuarios, blogs, publicaciones, categorías, comentarios y reportes.
