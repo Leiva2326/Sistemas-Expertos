@@ -9,11 +9,19 @@ const app = express();
 
 app.use(express.json());
 
+// Render recibe las peticiones por un proxy con HTTPS; sin esto la cookie segura no se enviaría
+app.set('trust proxy', 1);
+
 // Para mantener una sola sesión activa, sin tener que escribir una api-key a cada petición de postman
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: 'auto'
+    }
 }));
 
 // Conectar MongoDB

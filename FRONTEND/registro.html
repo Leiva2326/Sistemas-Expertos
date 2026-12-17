@@ -72,6 +72,8 @@
 
         <p class="text-danger small mb-2" id="form-message" role="alert"></p>
         <button class="btn btn-primary w-100" type="submit">Crear cuenta</button>
+        <div class="auth-divider"><span>o</span></div>
+        <div class="google-button" id="google-button"></div>
         <p class="auth-switch">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
       </form>
     </div>
@@ -130,5 +132,7 @@
   <script src="js/forms.js"></script>
   <script src="js/login.js"></script>
   <script src="js/registro.js"></script>
+  <script src="js/google.js"></script>
+  <script src="https://accounts.google.com/gsi/client" onload="iniciarGoogle()" async></script>
 </body>
 </html>

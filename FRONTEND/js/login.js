@@ -31,6 +31,8 @@ async function iniciarSesion(event) {
 
         if (data.success === true) {
             entrar()
+        } else if (data.data && data.data.needsVerification) {
+            window.location.href = '/verificar.html?email=' + encodeURIComponent(email)
         } else {
             mensaje.textContent = data.message
         }
