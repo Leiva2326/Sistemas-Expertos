@@ -101,4 +101,56 @@ async function guardarPerfil(event) {
 
 }
 
+
+async function cambiarContrasena(event) {
+
+    event.preventDefault()
+
+    const URL = '/api/auth/change-password'
+    const mensaje = document.getElementById('password-message')
+    const boton = document.getElementById('password-button')
+    const currentPassword = document.getElementById('current-password').value
+    const newPassword = document.getElementById('new-password').value
+
+    mensaje.textContent = ''
+
+    if (event.target.checkValidity() === false) {
+        return
+    }
+
+    const body = {
+        "currentPassword": currentPassword,
+        "newPassword": newPassword
+    }
+
+    boton.disabled = true
+
+    try {
+        const response = await fetch(URL, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+        })
+
+        const data = await response.json()
+
+        mensaje.textContent = data.message
+        mensaje.classList.toggle('text-danger', data.success === false)
+
+        if (data.success === true) {
+            event.target.reset()
+            event.target.classList.remove('was-validated')
+        }
+
+    } catch (error) {
+        console.error(error)
+        mensaje.textContent = 'No se pudo conectar con el servidor'
+    }
+
+    boton.disabled = false
+
+}
+
 cargarPerfil()

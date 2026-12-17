@@ -34,8 +34,8 @@ async function registrarUsuario(event) {
         const data = await response.json()
 
         if (data.success === true) {
-            // login.js inicia la sesión con el correo y la contraseña que se escribieron
-            iniciarSesion(event)
+            // antes de entrar hay que verificar el correo con el código que se envió
+            window.location.href = '/verificar.html?email=' + encodeURIComponent(email)
         } else {
             mensaje.textContent = data.message
         }

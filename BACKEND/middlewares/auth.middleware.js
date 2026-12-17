@@ -71,6 +71,127 @@ const validarLogin = (req, res, next) => {
     next();
 };
 
+const validarGoogle = (req, res, next) => {
+    const datos = req.body || {};
+
+    const credential = String(datos.credential || '');
+
+    if (credential === '') {
+        return res.status(400).json({
+            success: false,
+            message: 'Falta la credencial de Google'
+        });
+    }
+
+    req.body = { credential };
+
+    next();
+};
+
+const validarCorreo = (req, res, next) => {
+    const datos = req.body || {};
+
+    const email = String(datos.email || '').trim().toLowerCase();
+
+    if (!email.includes('@') || !email.includes('.') || email.includes(' ')) {
+        return res.status(400).json({
+            success: false,
+            message: 'El correo no es válido'
+        });
+    }
+
+    req.body = { email };
+
+    next();
+};
+
+const esCodigoValido = (code) => {
+    if (code.length !== 6) {
+        return false;
+    }
+
+    for (let caracter of code) {
+        if (!'0123456789'.includes(caracter)) {
+            return false;
+        }
+    }
+
+    return true;
+};
+
+const validarVerificacion = (req, res, next) => {
+    const datos = req.body || {};
+
+    const email = String(datos.email || '').trim().toLowerCase();
+    const code = String(datos.code || '').trim();
+
+    let message = '';
+
+    if (!email.includes('@') || !email.includes('.') || email.includes(' ')) {
+        message = 'El correo no es válido';
+    } else if (!esCodigoValido(code)) {
+        message = 'El código debe tener 6 números';
+    }
+
+    if (message !== '') {
+        return res.status(400).json({
+            success: false,
+            message: message
+        });
+    }
+
+    req.body = { email, code };
+
+    next();
+};
+
+const validarRestablecer = (req, res, next) => {
+    const datos = req.body || {};
+
+    const email = String(datos.email || '').trim().toLowerCase();
+    const code = String(datos.code || '').trim();
+    const password = String(datos.password || '');
+
+    let message = '';
+
+    if (!email.includes('@') || !email.includes('.') || email.includes(' ')) {
+        message = 'El correo no es válido';
+    } else if (!esCodigoValido(code)) {
+        message = 'El código debe tener 6 números';
+    } else if (!validarPassword(password)) {
+        message = 'La contraseña debe tener al menos 6 caracteres, con letras, números y un carácter especial';
+    }
+
+    if (message !== '') {
+        return res.status(400).json({
+            success: false,
+            message: message
+        });
+    }
+
+    req.body = { email, code, password };
+
+    next();
+};
+
+const validarCambioPassword = (req, res, next) => {
+    const datos = req.body || {};
+
+    const currentPassword = String(datos.currentPassword || '');
+    const newPassword = String(datos.newPassword || '');
+
+    if (!validarPassword(newPassword)) {
+        return res.status(400).json({
+            success: false,
+            message: 'La contraseña nueva debe tener al menos 6 caracteres, con letras, números y un carácter especial'
+        });
+    }
+
+    req.body = { currentPassword, newPassword };
+
+    next();
+};
+
 const verificarSesion = async (req, res, next) => {
     if (!req.session.usuario) {
         return res.status(401).json({
@@ -117,6 +238,11 @@ const verificarAdmin = (req, res, next) => {
 module.exports = {
     validarRegistro,
     validarLogin,
+    validarGoogle,
+    validarCorreo,
+    validarVerificacion,
+    validarRestablecer,
+    validarCambioPassword,
     verificarSesion,
     verificarAdmin
 };

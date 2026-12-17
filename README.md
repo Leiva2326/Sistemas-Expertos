@@ -41,7 +41,7 @@ Los comandos son para **PowerShell**.
    npm install
    ```
 
-3. **Crear el archivo `.env`** a partir de la plantilla y completar sus valores (`PORT`, `MONGO_URI`, `SESSION_SECRET` y las credenciales de Cloudinary):
+3. **Crear el archivo `.env`** a partir de la plantilla y completar sus valores (`PORT`, `MONGO_URI`, `SESSION_SECRET`, las credenciales de Cloudinary, `GOOGLE_CLIENT_ID` para iniciar sesión con Google, y `BREVO_API_KEY` con `EMAIL_SENDER` para enviar los códigos de recuperación de contraseña):
 
    ```powershell
    Copy-Item .env.example .env

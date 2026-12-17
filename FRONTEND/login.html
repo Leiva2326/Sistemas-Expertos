@@ -51,10 +51,13 @@
           </div>
           <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
           <div class="invalid-feedback">Escribe tu contraseña.</div>
+          <div class="text-end mt-2"><a class="small fw-bold text-decoration-none" href="recuperar.html">¿Olvidaste tu contraseña?</a></div>
         </div>
 
         <p class="text-danger small mb-2" id="form-message" role="alert"></p>
         <button class="btn btn-primary w-100" type="submit">Entrar</button>
+        <div class="auth-divider"><span>o</span></div>
+        <div class="google-button" id="google-button"></div>
         <p class="auth-switch">¿Aún no tienes cuenta? <a href="registro.html">Regístrate</a></p>
       </form>
     </div>
@@ -112,5 +115,7 @@
   <script src="js/session.js"></script>
   <script src="js/forms.js"></script>
   <script src="js/login.js"></script>
+  <script src="js/google.js"></script>
+  <script src="https://accounts.google.com/gsi/client" onload="iniciarGoogle()" async></script>
 </body>
 </html>
