@@ -24,7 +24,7 @@ const registrarUsuario = async (datosUsuario) => {
 
 const iniciarSesion = async (email, password) => {
     const usuario = await User.findOne({ email: email });
-    if (!usuario) {
+    if (!usuario || !usuario.passwordHash) {
         return null;
     }
     const passwordCorrecta = await bcrypt.compare(password, usuario.passwordHash);
